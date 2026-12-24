@@ -1,661 +1,695 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=460, user-scalable=no">
-<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-<title>مواقيت الصلاة - وادي المحمديين والمناطق</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#174739 0%,#0b261e 100%);color:#102a22;padding:6px;display:flex;justify-content:center;min-height:100vh}
-.container{width:100%;max-width:460px;background:#f7f4ec;border:2.5px solid #d4af37;border-radius:22px;box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 0 4px rgba(212,175,55,.18);overflow:hidden}
-.container.hidden-main{display:none !important}
-.top-view{display:flex;flex-direction:column;background:linear-gradient(180deg,#f9f6ef 0%,#efe9da 100%)}
-.royal-header{background:linear-gradient(160deg,#0c5944 0%,#06382b 55%,#03221a 100%);padding:11px 11px 12px;border-bottom:3px solid #d4af37;position:relative;overflow:hidden}
-.royal-header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,207,101,.12) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
-.header-top-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
-.badge-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;margin:0 4px}
-.star-badge{position:relative;width:46px;height:46px;background:linear-gradient(135deg,#f6d978,#c69725);border:1.5px solid #fff3c4;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:4px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.star-badge::before{content:"";position:absolute;inset:-1.5px;background:linear-gradient(135deg,#f6d978,#c69725);border:1.5px solid #fff3c4;border-radius:8px;transform:rotate(45deg);z-index:1}
-.star-badge span{position:relative;z-index:2;color:#052920;font-weight:900;line-height:1.1;text-align:center;white-space:nowrap}
-.badge-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1}
-.badge-day{font-size:.58rem;font-weight:900;color:#052920}
-.badge-month{font-size:.68rem;font-weight:900;color:#052920}
-.badge-year{font-size:.58rem;font-weight:900;color:#052920}
-.header-titles{text-align:center;flex:1;background:rgba(3,30,23,.65);border:1.5px solid #e5c158;border-radius:14px;padding:6px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.header-titles h1{color:#fff;font-size:1.35rem;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 6px rgba(0,0,0,.45);margin-bottom:4px;white-space:nowrap}
-.subtitle-box{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(3,30,23,.82);border:1.5px solid #e5c158;border-radius:999px;padding:3px 15px;color:#ffe699;font-size:.93rem;font-weight:900;box-shadow:inset 0 1px 4px rgba(0,0,0,.5);white-space:nowrap}
-.crest-icon{width:39px;height:39px;border-radius:50%;background:rgba(212,175,55,.15);border:1.5px solid #e5c158;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.next-prayer-hero{position:relative;z-index:2;background:linear-gradient(135deg,rgba(4,34,26,.92),rgba(11,74,57,.88));border:1.5px solid #f0ce69;border-radius:16px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)}
-.np-right{text-align:right}
-.np-right .np-label{font-size:.72rem;font-weight:800;color:#f5d576;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.np-right .np-name{font-size:1.25rem;font-weight:900;color:#fff;line-height:1.2}
-.np-right .np-time{font-size:.8rem;font-weight:800;color:#d9efe7;margin-top:1px;white-space:nowrap}
-.np-left{background:linear-gradient(180deg,#f8dc81,#d4a22a);border:1.5px solid #fff5cc;border-radius:13px;padding:6px 11px;text-align:center;min-width:122px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.np-left .np-rem-title{font-size:.64rem;font-weight:900;color:#2b1e00;white-space:nowrap}
-.np-left .np-count{font-size:1.14rem;font-weight:900;color:#052920;direction:ltr;letter-spacing:.5px;line-height:1.2}
-.top-cards-section{padding:8px 9px 3px}
-.cards-grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
-.info-card{background:#fff;border:1.5px solid #d9be6c;border-right:4px solid #0b5340;border-radius:13px;padding:7px 9px;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 3px 10px rgba(6,56,43,.07)}
-.card-header-row{display:flex;align-items:center;gap:5px}
-.card-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
-.card-icon svg{width:100%;height:100%;stroke:#b8861b;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.card-title{font-size:.75rem;font-weight:800;color:#0b5340;white-space:nowrap}
-.card-value{font-size:.93rem;font-weight:900;color:#112922;line-height:1.25;white-space:nowrap}
-.card-value.clock-text{font-size:1.04rem;color:#074233}
-.today-prayers{padding:8px 9px;flex:1;display:flex;flex-direction:column;justify-content:center}
-.today-prayers-title{background:linear-gradient(90deg,#074434,#0d624b,#074434);border:1.5px solid #d4af37;border-radius:13px;padding:8px 10px;font-size:.93rem;font-weight:900;color:#fff;text-align:center;margin-bottom:8px;box-shadow:0 4px 12px rgba(6,56,43,.18);white-space:nowrap}
-.today-prayers-title span{color:#ffe07d}
-.today-prayers-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:102px;gap:7px;width:100%}
-.today-prayer{grid-column:span 2;background:linear-gradient(180deg,#0b5340 0%,#063428 65%,#032119 100%);border:1.5px solid #e2c060;border-radius:17px 17px 13px 13px;padding:11px 6px 6px;height:102px;min-height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 14px rgba(4,34,26,.22);position:relative;transition:transform .2s ease}
-.today-prayer::after{content:"";position:absolute;top:4px;width:26px;height:3px;border-radius:99px;background:rgba(243,207,101,.45)}
-.today-prayer .tp-name{font-size:.98rem;font-weight:900;color:#f9dc82;line-height:1.2;white-space:nowrap}
-.today-prayer .tp-time{font-size:1.28rem;font-weight:900;color:#fff;direction:ltr;line-height:1.2}
-.tp-tag{display:block;min-height:19px;height:19px;line-height:19px}
-.today-prayer.next{background:linear-gradient(180deg,#ffe074 0%,#f0b929 100%) !important;border:2px solid #8a5a00 !important;box-shadow:0 8px 20px rgba(212,162,42,.45) !important;transform:none !important}
-.today-prayer.next::after{background:#7a4e00}
-.today-prayer.next .tp-name{color:#4a2e00;font-size:1.02rem}
-.today-prayer.next .tp-time{color:#04241b;font-size:1.36rem}
-.today-prayer.next .tp-tag{display:block;background:#06382b;color:#ffe07d;padding:1px 8px;border-radius:999px;font-size:.65rem;font-weight:900;margin-top:1px;height:19px;line-height:16px;white-space:nowrap}
-.ayah-box{margin:4px 10px 8px;background:linear-gradient(180deg,#fffdf7,#f7eed6);border:1.5px solid #d4af37;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:inset 0 0 12px rgba(212,175,55,.15)}
-.ayah-text{font-size:1.08rem;font-weight:900;color:#074233;line-height:1.85;font-family:"Traditional Arabic",Arial}
-.ayah-ref{font-size:.7rem;color:#9e7114;font-weight:800;margin-top:3px}
-.scroll-hint{text-align:center;color:#0b5340;font-size:.74rem;font-weight:900;padding:3px 0 7px;white-space:nowrap}
-.below-fold{border-top:3px solid #d4af37;background:#f7f4ec;padding-top:10px}
-.toggle-table-btn{width:calc(100% - 20px);margin:0 10px 10px;background:linear-gradient(180deg,#0b5340,#063529);border:1.5px solid #e2c060;border-radius:14px;padding:12px;font-weight:900;color:#ffe38a;cursor:pointer;font-size:14.5px;box-shadow:0 4px 12px rgba(6,53,41,.22);white-space:nowrap}
-.tables-wrapper{padding:10px;background:#fff;margin:0 10px 10px;border-radius:16px;border:1.5px solid #d4af37;display:none}
-.tables-wrapper.show{display:block}
-.table-title{text-align:center;font-weight:900;color:#074233;margin-bottom:8px;font-size:.95rem;white-space:nowrap}
-.table-title span{color:#b37e14}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:.82rem;font-weight:700;border-radius:10px;overflow:hidden}
-th,td{border:1px solid #dec373;padding:5px 1px;height:29px;white-space:nowrap}
-thead th{background:linear-gradient(180deg,#0b5340,#052c22);color:#ffe38a;font-size:.82rem;font-weight:900;padding:6px 1px}
-tbody td.day-col{background:linear-gradient(180deg,#094938,#04261d);color:#fff;font-weight:900;width:13%}
-tbody td.sun-col{background:#fff8dd;color:#8a5a00;font-weight:900}
-tbody tr:nth-child(even){background:#f3efe4}
-tbody tr.today-row{background:#ffe074 !important;outline:2px solid #074233}
-tbody tr.today-row td{background:#ffe074 !important;color:#04241b !important;font-weight:900 !important;font-size:.9rem;border-color:#b8861b}
-tbody tr.today-row td.day-col{background:linear-gradient(180deg,#c9931c,#8f6408) !important;color:#fff !important}
-tbody tr.today-row td.sun-col{background:#ffd94d !important;color:#04241b !important}
-.auto-badge{text-align:center;padding:6px 10px;font-size:.78rem;font-weight:800;color:#074233}
-.auto-badge span{color:#a87410}
-.months-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 10px 10px}
-.month-btn{padding:9px 2px;border:1.5px solid #cfb05b;border-radius:11px;background:#fff;font-weight:900;font-size:13px;cursor:pointer;color:#074233;box-shadow:0 2px 5px rgba(0,0,0,.05);white-space:nowrap}
-.month-btn.active{background:linear-gradient(180deg,#ffe074,#eab326);border-color:#8a5a00;color:#04241b}
-.btns{display:flex;flex-direction:column;gap:8px;padding:4px 10px 10px}
-.btn-yellow{display:block;background:linear-gradient(180deg,#ffe074,#eab326);color:#052920;text-align:center;padding:13px;border-radius:14px;font-weight:900;font-size:16.5px;text-decoration:none;border:1.5px solid #9c6b0b;box-shadow:0 4px 12px rgba(180,130,20,.25);cursor:pointer;white-space:nowrap}
-.btn-white{display:block;background:#fff;color:#074233;text-align:center;padding:11px;border-radius:14px;font-weight:900;font-size:14.5px;text-decoration:none;border:1.5px solid #cfb05b;cursor:pointer;white-space:nowrap}
-.areas-section{background:#fff;margin:2px 10px 12px;padding:12px 10px;border-radius:18px;border:1.5px solid #d4af37;box-shadow:0 4px 12px rgba(6,53,41,.07)}
-.areas-title{text-align:center;font-size:.92rem;font-weight:900;color:#074233;margin-bottom:8px;white-space:nowrap}
-.areas-title span{color:#b37e14}
-.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.area-btn{border:1.5px solid #d4af37;border-radius:12px;padding:10px 3px;background:#f7f4ec;cursor:pointer;text-align:center}
-.area-btn .a-name{font-size:.84rem;font-weight:900;color:#074233;line-height:1.3;white-space:nowrap}
-.area-btn.active{background:linear-gradient(180deg,#0b5340,#052c22) !important;border-color:#d4af37;box-shadow:0 4px 10px rgba(6,53,41,.3)}
-.area-btn.active .a-name{color:#ffe07d}
-.area-current{text-align:center;margin:9px 0 4px;font-size:.85rem;font-weight:900;color:#074233;background:#fbf6e8;border:1.5px solid #e2c060;border-radius:11px;padding:8px;white-space:nowrap}
-.area-current span{color:#a87410}
-.change-btn{width:100%;margin-top:6px;background:#f7f4ec;border:1.5px solid #cfb05b;border-radius:11px;padding:9px;font-weight:900;color:#074233;cursor:pointer;font-size:13.5px;white-space:nowrap}
-.footer-section{background:linear-gradient(160deg,#0b5340,#04241b);border-top:2.5px solid #d4af37;padding:12px;text-align:center;display:flex;flex-direction:column;gap:7px}
-.note-box{background:rgba(3,24,18,.65);border:1px solid #d4af37;border-radius:11px;padding:7px 10px;color:#f5ebd0;font-size:.8rem;font-weight:800;line-height:1.55}
-.note-box span{color:#ffe07d}
-.designer-credit{color:#fff;font-size:.85rem;font-weight:900}
-.designer-credit span{color:#ffe07d}
-.welcome-overlay{position:fixed;inset:0;background:radial-gradient(circle at top,#0e5c47,#031f17);z-index:999;display:none;overflow-y:auto;padding:18px 10px}
-.welcome-overlay.show{display:block}
-.welcome-box{max-width:460px;margin:0 auto;background:#f9f6ef;border:2.5px solid #d4af37;border-radius:22px;padding:20px 14px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-.welcome-box h2{color:#074233;font-size:1.15rem;font-weight:900;margin:6px 0;white-space:nowrap}
-.welcome-box p{color:#3d524b;font-size:.9rem;font-weight:700;line-height:1.65;margin-bottom:14px}
-.welcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
-.welcome-area{border:2px solid #d4af37;border-radius:16px;padding:13px 5px 11px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
-.welcome-area .w-name{font-size:.98rem;font-weight:900;color:#074233;white-space:nowrap}
-.welcome-area .w-diff{font-size:.7rem;font-weight:800;color:#8a5a00;background:rgba(212,175,55,.18);padding:2px 9px;border-radius:99px;display:inline-block;white-space:nowrap}
-.welcome-area.selected{background:linear-gradient(180deg,#0b5340,#052c22) !important;border-color:#d4af37;box-shadow:0 5px 14px rgba(6,53,41,.35);transform:scale(1.02)}
-.welcome-area.selected .w-name{color:#ffe07d}
-.welcome-area.selected .w-diff{color:#052920;background:#ffe07d}
-.save-btn{width:100%;background:linear-gradient(180deg,#ffe074,#eab326);color:#04241b;border:2px solid #9c6b0b;border-radius:14px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap}
-.save-btn:disabled{opacity:.45;cursor:not-allowed}
-.welcome-note{font-size:.76rem;color:#5c6e68;margin-top:10px;line-height:1.55}
-.areas-subhint{text-align:center;font-size:.74rem;font-weight:700;color:#5a6e67;margin-bottom:9px}
-.area-btn .a-diff{font-size:.67rem;font-weight:800;color:#8a5a00;background:rgba(212,175,55,.18);padding:1px 6px;border-radius:99px;display:inline-block;margin-top:3px;white-space:nowrap}
-.area-btn.active .a-diff{color:#052920;background:#ffe07d}
-.area-toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-130%);width:calc(100% - 24px);max-width:436px;background:linear-gradient(135deg,#06382b,#0c5944);border:2px solid #ffe07d;border-radius:16px;padding:12px 14px;color:#fff;z-index:2000;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.area-toast.show{transform:translateX(-50%) translateY(0)}
-.toast-icon{font-size:1.6rem;flex-shrink:0}
-.toast-body{flex:1;text-align:right}
-.toast-title{font-size:.94rem;font-weight:900;color:#ffe07d;margin-bottom:2px}
-.toast-desc{font-size:.8rem;font-weight:700;color:#eef7f4;line-height:1.45}
-.toast-close{background:rgba(255,255,255,.15);border:none;color:#ffe07d;width:26px;height:26px;border-radius:50%;font-weight:900;cursor:pointer;flex-shrink:0}
-</style></head>
-    <body>
-      <div class="area-toast" id="area-toast" role="alert">
-        <div class="toast-icon">🔔</div>
-        <div class="toast-body">
-          <div class="toast-title" id="toast-title">تم تحديث المنطقة</div>
-          <div class="toast-desc" id="toast-desc">---</div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+    <title>مواقيت الصلاة - ساحل حضرموت </title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#174739 0%,#0b261e 100%);color:#102a22;padding:6px;display:flex;justify-content:center;min-height:100vh}
+        .container{width:100%;max-width:460px;background:#f7f4ec;border:2.5px solid #d4af37;border-radius:22px;box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 0 4px rgba(212,175,55,.18);overflow:hidden}
+        .container.hidden-main{display:none !important}
+        .top-view{display:flex;flex-direction:column;background:linear-gradient(180deg,#f9f6ef 0%,#efe9da 100%)}
+        body{min-height:100dvh}.container{min-height:100dvh;display:flex;flex-direction:column}.top-view{flex:1 0 auto}
+        .royal-header{background:linear-gradient(160deg,#0c5944 0%,#06382b 55%,#03221a 100%);padding:11px 11px 12px;border-bottom:3px solid #d4af37;position:relative;overflow:hidden}
+        .royal-header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,207,101,.12) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+        .header-top-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+        .badge-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;margin:0 4px}
+        .star-badge{position:relative;width:46px;height:46px;background:linear-gradient(135deg,#f6d978,#c69725);border:1.5px solid #fff3c4;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:4px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+        .star-badge::before{content:"";position:absolute;inset:-1.5px;background:linear-gradient(135deg,#f6d978,#c69725);border:1.5px solid #fff3c4;border-radius:8px;transform:rotate(45deg);z-index:1}
+        .star-badge span{position:relative;z-index:2;color:#052920;font-weight:900;line-height:1.1;text-align:center;white-space:nowrap}
+        .badge-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1}
+        .badge-day{font-size:.58rem;font-weight:900;color:#052920}
+        .badge-month{font-size:.68rem;font-weight:900;color:#052920}
+        .badge-year{font-size:.58rem;font-weight:900;color:#052920}
+        .header-titles{text-align:center;flex:1;background:rgba(3,30,23,.65);border:1.5px solid #e5c158;border-radius:14px;padding:6px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+        .header-titles h1{color:#fff;font-size:1.35rem;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 6px rgba(0,0,0,.45);margin-bottom:4px;white-space:nowrap}
+        .subtitle-box{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(3,30,23,.82);border:1.5px solid #e5c158;border-radius:999px;padding:3px 15px;color:#ffe699;font-size:.93rem;font-weight:900;box-shadow:inset 0 1px 4px rgba(0,0,0,.5);white-space:nowrap}
+        .crest-icon{width:39px;height:39px;border-radius:50%;background:rgba(212,175,55,.15);border:1.5px solid #e5c158;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+        .next-prayer-hero{position:relative;z-index:2;background:linear-gradient(135deg,rgba(4,34,26,.92),rgba(11,74,57,.88));border:1.5px solid #f0ce69;border-radius:16px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+        .np-right{text-align:right}
+        .np-right .np-label{font-size:.72rem;font-weight:800;color:#f5d576;display:flex;align-items:center;gap:4px;white-space:nowrap}
+        .np-right .np-name{font-size:1.25rem;font-weight:900;color:#fff;line-height:1.2}
+        .np-right .np-time{font-size:.8rem;font-weight:800;color:#d9efe7;margin-top:1px;white-space:nowrap}
+        .np-left{background:linear-gradient(180deg,#f8dc81,#d4a22a);border:1.5px solid #fff5cc;border-radius:13px;padding:6px 11px;text-align:center;min-width:122px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+        .np-left .np-rem-title{font-size:.64rem;font-weight:900;color:#2b1e00;white-space:nowrap}
+        .np-left .np-count{font-size:1.14rem;font-weight:900;color:#052920;direction:ltr;letter-spacing:.5px;line-height:1.2}
+        .top-cards-section{padding:8px 9px 3px}
+        .cards-grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+        .info-card{background:#fff;border:1.5px solid #d9be6c;border-right:4px solid #0b5340;border-radius:13px;padding:7px 9px;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 3px 10px rgba(6,56,43,.07)}
+        .card-header-row{display:flex;align-items:center;gap:5px}
+        .card-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+        .card-icon svg{width:100%;height:100%;stroke:#b8861b;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+        .card-title{font-size:.75rem;font-weight:800;color:#0b5340;white-space:nowrap}
+        .card-value{font-size:.93rem;font-weight:900;color:#112922;line-height:1.25;white-space:nowrap}
+        .card-value.clock-text{font-size:1.45rem;color:#074233}
+        .today-prayers{padding:8px 9px;flex:1;display:flex;flex-direction:column;justify-content:center}
+        .today-prayers-title{background:linear-gradient(90deg,#074434,#0d624b,#074434);border:1.5px solid #d4af37;border-radius:13px;padding:8px 10px;font-size:.93rem;font-weight:900;color:#fff;text-align:center;margin-bottom:8px;box-shadow:0 4px 12px rgba(6,56,43,.18);white-space:nowrap}
+        .today-prayers-title span{color:#ffe07d}
+        .today-prayers-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:102px;gap:7px;width:100%}
+        .today-prayer{grid-column:span 2;background:linear-gradient(180deg,#0b5340 0%,#063428 65%,#032119 100%);border:1.5px solid #e2c060;border-radius:17px 17px 13px 13px;padding:11px 6px 6px;height:102px;min-height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 14px rgba(4,34,26,.22);position:relative;transition:transform .2s ease}
+        .today-prayer::after{content:"";position:absolute;top:4px;width:26px;height:3px;border-radius:99px;background:rgba(243,207,101,.45)}
+        .today-prayer .tp-name{font-size:.98rem;font-weight:900;color:#f9dc82;line-height:1.2;white-space:nowrap}
+        .today-prayer .tp-time{font-size:1.28rem;font-weight:900;color:#fff;direction:ltr;line-height:1.2}
+        .tp-tag{display:block;min-height:19px;height:19px;line-height:19px}
+        .today-prayer.next{background:linear-gradient(180deg,#ffe074 0%,#f0b929 100%) !important;border:2px solid #8a5a00 !important;box-shadow:0 8px 20px rgba(212,162,42,.45) !important;transform:none !important}
+        .today-prayer.next::after{background:#7a4e00}
+        .today-prayer.next .tp-name{color:#4a2e00;font-size:1.02rem}
+        .today-prayer.next .tp-time{color:#04241b;font-size:1.36rem}
+        .today-prayer.next .tp-tag{display:block;background:#06382b;color:#ffe07d;padding:1px 8px;border-radius:999px;font-size:.65rem;font-weight:900;margin-top:1px;height:19px;line-height:16px;white-space:nowrap}
+        .ayah-box{margin:4px 10px 8px;background:linear-gradient(180deg,#fffdf7,#f7eed6);border:1.5px solid #d4af37;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:inset 0 0 12px rgba(212,175,55,.15)}
+        .ayah-text{font-size:1.08rem;font-weight:900;color:#074233;line-height:1.85;font-family:"Traditional Arabic",Arial}
+        .ayah-ref{font-size:.7rem;color:#9e7114;font-weight:800;margin-top:3px}
+        .scroll-hint{text-align:center;color:#0b5340;font-size:.74rem;font-weight:900;padding:3px 0 7px;white-space:nowrap}
+        .below-fold{border-top:3px solid #d4af37;background:#f7f4ec;padding-top:10px}
+        .toggle-table-btn{width:calc(100% - 20px);margin:0 10px 10px;background:linear-gradient(180deg,#0b5340,#063529);border:1.5px solid #e2c060;border-radius:14px;padding:12px;font-weight:900;color:#ffe38a;cursor:pointer;font-size:14.5px;box-shadow:0 4px 12px rgba(6,53,41,.22);white-space:nowrap}
+        .tables-wrapper{padding:10px;background:#fff;margin:0 10px 10px;border-radius:16px;border:1.5px solid #d4af37;display:none}
+        .tables-wrapper.show{display:block}
+        .table-title{text-align:center;font-weight:900;color:#074233;margin-bottom:8px;font-size:.95rem;white-space:nowrap}
+        .table-title span{color:#b37e14}
+        table{width:100%;border-collapse:collapse;text-align:center;font-size:.82rem;font-weight:700;border-radius:10px;overflow:hidden}
+        th,td{border:1px solid #dec373;padding:5px 1px;height:29px;white-space:nowrap}
+        thead th{background:linear-gradient(180deg,#0b5340,#052c22);color:#ffe38a;font-size:.82rem;font-weight:900;padding:6px 1px}
+        tbody td.day-col{background:linear-gradient(180deg,#094938,#04261d);color:#fff;font-weight:900;width:13%}
+        tbody td.sun-col{background:#fff8dd;color:#8a5a00;font-weight:900}
+        tbody tr:nth-child(even){background:#f3efe4}
+        tbody tr.today-row{background:#ffe074 !important;outline:2px solid #074233}
+        tbody tr.today-row td{background:#ffe074 !important;color:#04241b !important;font-weight:900 !important;font-size:.9rem;border-color:#b8861b}
+        tbody tr.today-row td.day-col{background:linear-gradient(180deg,#c9931c,#8f6408) !important;color:#fff !important}
+        tbody tr.today-row td.sun-col{background:#ffd94d !important;color:#04241b !important}
+        .auto-badge{text-align:center;padding:6px 10px;font-size:.78rem;font-weight:800;color:#074233}
+        .auto-badge span{color:#a87410}
+        .months-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 10px 10px}
+        .month-btn{padding:9px 2px;border:1.5px solid #cfb05b;border-radius:11px;background:#fff;font-weight:900;font-size:13px;cursor:pointer;color:#074233;box-shadow:0 2px 5px rgba(0,0,0,.05);white-space:nowrap}
+        .month-btn.active{background:linear-gradient(180deg,#ffe074,#eab326);border-color:#8a5a00;color:#04241b}
+        .btns{display:flex;flex-direction:column;gap:8px;padding:4px 10px 10px}
+        .btn-yellow{display:block;background:linear-gradient(180deg,#ffe074,#eab326);color:#052920;text-align:center;padding:13px;border-radius:14px;font-weight:900;font-size:16.5px;text-decoration:none;border:1.5px solid #9c6b0b;box-shadow:0 4px 12px rgba(180,130,20,.25);cursor:pointer;white-space:nowrap}
+        .btn-white{display:block;background:#fff;color:#074233;text-align:center;padding:11px;border-radius:14px;font-weight:900;font-size:14.5px;text-decoration:none;border:1.5px solid #cfb05b;cursor:pointer;white-space:nowrap}
+
+        /* ====== تنسيق بطاقة وإمساكية رمضان ====== */
+        .ramadan-card{background:linear-gradient(160deg,#0c5944 0%,#06382b 100%);border:2px solid #d4af37;border-radius:16px;padding:12px 10px;text-align:center;color:#fff;box-shadow:0 6px 16px rgba(6,56,43,.22)}
+        .ramadan-countdown-title{font-size:1.05rem;font-weight:900;color:#ffe07d;margin-bottom:4px}
+        .ramadan-days-num{display:inline-block;background:linear-gradient(180deg,#ffe074,#eab326);color:#052920;border-radius:10px;padding:2px 12px;margin:0 4px;font-size:1.15rem;font-weight:900;border:1.5px solid #fff3c4}
+        .ramadan-dua{font-size:.95rem;font-weight:800;color:#eef7f4;margin-top:4px;line-height:1.5}
+        .ramadan-toggle-btn{width:100%;background:linear-gradient(180deg,#ffe074,#eab326);color:#052920;border:1.5px solid #9c6b0b;border-radius:13px;padding:11px 10px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+        .ramadan-imsakiya-box{display:none;background:#fff;border:2px solid #d4af37;border-radius:16px;padding:10px 6px;margin-top:6px;box-shadow:0 6px 18px rgba(6,56,43,.14)}
+        .ramadan-imsakiya-box.show{display:block}
+        .ramadan-header-title{text-align:center;font-size:.98rem;font-weight:900;color:#074233;margin-bottom:8px;line-height:1.45}
+        .ramadan-header-title span{color:#a87410}
+        .ramadan-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+        .ramadan-table{width:100%;min-width:390px;border-collapse:collapse;font-size:.69rem;font-weight:800}
+        .ramadan-table th,.ramadan-table td{border:1px solid #dec373;padding:4px 2px;height:26px;white-space:nowrap}
+        .ramadan-table thead th{background:linear-gradient(180deg,#0b5340,#052c22);color:#ffe38a;font-size:.69rem;padding:5px 2px}
+        .ramadan-table tbody td.r-day-col{background:linear-gradient(180deg,#094938,#04261d);color:#fff;font-weight:900}
+        .ramadan-table tbody td.r-sun-col{background:#fff8dd;color:#8a5a00;font-weight:900}
+        .ramadan-table tbody tr.today-row{background:#ffe074 !important;outline:2px solid #074233}
+        .ramadan-table tbody tr.today-row td{background:#ffe074 !important;color:#04241b !important;font-weight:900 !important;border-color:#9c6b0b}
+        .ramadan-table tbody tr.today-row td.r-day-col{background:linear-gradient(180deg,#0b5340,#052c22) !important;color:#ffe07d !important}
+        .ramadan-table tbody tr.today-row td.r-sun-col{background:#ffd43b !important;color:#04241b !important}
+        .ramadan-footer-info{margin-top:9px;padding:8px 10px;background:linear-gradient(160deg,#0b5340,#04241b);border:1.5px solid #d4af37;border-radius:12px;text-align:center;color:#fff;line-height:1.65}
+        .ramadan-footer-area{font-size:.86rem;font-weight:900;color:#ffe07d}
+        .ramadan-footer-credit{font-size:.8rem;font-weight:800;color:#eef7f4}
+        .ramadan-footer-credit span{color:#ffe07d;direction:ltr;display:inline-block}
+        /* ===================================== */
+
+        .areas-section{background:#fff;margin:2px 10px 12px;padding:12px 10px;border-radius:18px;border:1.5px solid #d4af37;box-shadow:0 4px 12px rgba(6,53,41,.07)}
+        .areas-title{text-align:center;font-size:.92rem;font-weight:900;color:#074233;margin-bottom:8px;white-space:nowrap}
+        .areas-title span{color:#b37e14}
+        .areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+        .area-card{position:relative;border:1.5px solid #d4af37;border-radius:12px;padding:10px 4px 10px;background:#f7f4ec;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .area-select-btn{all:unset;cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:2px}
+        .area-card .a-name{font-size:.84rem;font-weight:900;color:#074233;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 4px}
+        .area-card.active{background:linear-gradient(180deg,#0b5340,#052c22) !important;border-color:#d4af37;box-shadow:0 4px 10px rgba(6,53,41,.3)}
+        .area-card.active .a-name{color:#ffe07d}
+        .area-current{text-align:center;margin:9px 0 4px;font-size:.85rem;font-weight:900;color:#074233;background:#fbf6e8;border:1.5px solid #e2c060;border-radius:11px;padding:8px;white-space:nowrap}
+        .area-current span{color:#a87410}
+        .change-btn{width:100%;margin-top:6px;background:#f7f4ec;border:1.5px solid #cfb05b;border-radius:11px;padding:9px;font-weight:900;color:#074233;cursor:pointer;font-size:13.5px;white-space:nowrap}
+        .add-area-btn{width:100%;margin-top:8px;background:linear-gradient(180deg,#ffe074,#eab326);border:1.5px solid #9c6b0b;border-radius:12px;padding:10px;font-weight:900;color:#052920;cursor:pointer;font-size:14px;box-shadow:0 3px 9px rgba(180,130,20,.2);white-space:nowrap}
+        .area-card.custom-area{border-style:dashed;border-color:#9c6b0b;padding-bottom:12px}
+        .custom-actions{display:flex;justify-content:center;gap:12px;margin-top:9px;padding-top:4px;width:100%}
+        .custom-act-btn{border:1.5px solid #b8861b;background:#fff;color:#074233;border-radius:8px;padding:5px 12px;min-width:34px;font-size:13px;font-weight:900;cursor:pointer;line-height:1.1;touch-action:manipulation}
+        .custom-act-btn.del{color:#9e1b1b;border-color:#c96b6b}
+        .area-card.active .custom-act-btn{background:#ffe074;color:#04241b;border-color:#8a5a00}
+        .area-card.active .custom-act-btn.del{background:#ffd6d6;color:#8e1212;border-color:#8e1212}
+        .custom-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:3000;align-items:center;justify-content:center;padding:14px}
+        .custom-modal.show{display:flex}
+        .custom-modal-box{width:100%;max-width:380px;background:#f9f6ef;border:2.5px solid #d4af37;border-radius:20px;padding:18px 14px;box-shadow:0 16px 40px rgba(0,0,0,.55);text-align:right}
+        .custom-modal-title{text-align:center;font-size:1.05rem;font-weight:900;color:#074233;margin-bottom:4px}
+        .custom-modal-sub{text-align:center;font-size:.82rem;font-weight:700;color:#5a6e67;margin-bottom:14px;line-height:1.5}
+        .custom-field{margin-bottom:12px}
+        .custom-field label{display:block;font-size:.84rem;font-weight:900;color:#074233;margin-bottom:5px}
+        .custom-input{width:100%;padding:10px 12px;border:1.5px solid #cfb05b;border-radius:12px;background:#fff;font-size:.95rem;font-weight:800;color:#04241b;outline:none}
+        .custom-input:focus{border-color:#0b5340}
+        .diff-controls{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center}
+        .diff-step-btn{height:44px;border-radius:12px;border:1.5px solid #9c6b0b;font-size:1.25rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+        .diff-step-btn.plus{background:linear-gradient(180deg,#ffe074,#eab326);color:#04241b}
+        .diff-step-btn.minus{background:#fff;color:#074233}
+        .diff-num-input{width:100%;height:44px;text-align:center;direction:ltr;border:1.5px solid #cfb05b;border-radius:12px;background:#fff;font-size:1.08rem;font-weight:900;color:#04241b}
+        .diff-preview{margin-top:6px;text-align:center;font-size:.78rem;font-weight:800;color:#8a5a00;background:rgba(212,175,55,.16);padding:5px 8px;border-radius:9px}
+        .custom-modal-btns{display:flex;gap:8px;margin-top:14px}
+        .custom-save-btn{flex:1;padding:12px;border-radius:12px;border:1.5px solid #9c6b0b;background:linear-gradient(180deg,#ffe074,#eab326);color:#04241b;font-weight:900;font-size:15px;cursor:pointer}
+        .custom-danger-btn{flex:1;padding:12px;border-radius:12px;border:1.5px solid #8e1212;background:linear-gradient(180deg,#ff6b6b,#c92a2a);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+        .custom-cancel-btn{flex:1;padding:12px;border-radius:12px;border:1.5px solid #cfb05b;background:#fff;color:#074233;font-weight:900;font-size:15px;cursor:pointer}
+        .footer-section{background:linear-gradient(160deg,#0b5340,#04241b);border-top:2.5px solid #d4af37;padding:12px;text-align:center;display:flex;flex-direction:column;gap:7px}
+        .note-box{background:rgba(3,24,18,.65);border:1px solid #d4af37;border-radius:11px;padding:7px 10px;color:#f5ebd0;font-size:.8rem;font-weight:800;line-height:1.55}
+        .note-box span{color:#ffe07d}
+        .designer-credit{color:#fff;font-size:.85rem;font-weight:900}
+        .designer-credit span{color:#ffe07d}
+        .welcome-overlay{position:fixed;inset:0;background:radial-gradient(circle at top,#0e5c47,#031f17);z-index:999;display:none;overflow-y:auto;padding:18px 10px}
+        .welcome-overlay.show{display:block}
+        .welcome-box{max-width:460px;margin:0 auto;background:#f9f6ef;border:2.5px solid #d4af37;border-radius:22px;padding:20px 14px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+        .welcome-box h2{color:#074233;font-size:1.15rem;font-weight:900;margin:6px 0;white-space:nowrap}
+        .welcome-box p{color:#3d524b;font-size:.9rem;font-weight:700;line-height:1.65;margin-bottom:14px}
+        .welcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+        .welcome-area{border:2px solid #d4af37;border-radius:16px;padding:13px 5px 11px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+        .welcome-area .w-name{font-size:.98rem;font-weight:900;color:#074233;white-space:nowrap}
+        .welcome-area .w-diff{font-size:.7rem;font-weight:800;color:#8a5a00;background:rgba(212,175,55,.18);padding:2px 9px;border-radius:99px;display:inline-block;white-space:nowrap}
+        .welcome-area.selected{background:linear-gradient(180deg,#0b5340,#052c22) !important;border-color:#d4af37;box-shadow:0 5px 14px rgba(6,53,41,.35);transform:scale(1.02)}
+        .welcome-area.selected .w-name{color:#ffe07d}
+        .welcome-area.selected .w-diff{color:#052920;background:#ffe07d}
+        .save-btn{width:100%;background:linear-gradient(180deg,#ffe074,#eab326);color:#04241b;border:2px solid #9c6b0b;border-radius:14px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap}
+        .save-btn:disabled{opacity:.45;cursor:not-allowed}
+        .welcome-note{font-size:.76rem;color:#5c6e68;margin-top:10px;line-height:1.55}
+        .areas-subhint{text-align:center;font-size:.74rem;font-weight:700;color:#5a6e67;margin-bottom:9px}
+        .area-card .a-diff{font-size:.67rem;font-weight:800;color:#8a5a00;background:rgba(212,175,55,.18);padding:1px 6px;border-radius:99px;display:inline-block;margin-top:3px;white-space:nowrap}
+        .area-card.active .a-diff{color:#052920;background:#ffe07d}
+        .area-toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-130%);width:calc(100% - 24px);max-width:436px;background:linear-gradient(135deg,#06382b,#0c5944);border:2px solid #ffe07d;border-radius:16px;padding:12px 14px;color:#fff;z-index:4000;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:space-between;gap:10px}
+        .area-toast.show{transform:translateX(-50%) translateY(0)}
+        .toast-icon{font-size:1.6rem;flex-shrink:0}
+        .toast-body{flex:1;text-align:right}
+        .toast-title{font-size:.94rem;font-weight:900;color:#ffe07d;margin-bottom:2px}
+        .toast-desc{font-size:.8rem;font-weight:700;color:#eef7f4;line-height:1.45}
+        .toast-close{background:rgba(255,255,255,.15);border:none;color:#ffe07d;width:26px;height:26px;border-radius:50%;font-weight:900;cursor:pointer;flex-shrink:0}
+        html,body{height:100%}
+        body{padding:0;min-height:100dvh}
+        .container{max-width:460px;width:100%}
+        .top-view{height:100dvh;min-height:100dvh;display:flex;flex-direction:column}
+        .royal-header{padding:8px 9px 9px;flex-shrink:0}
+        .header-top-row{margin-bottom:7px}
+        .star-badge{width:42px;height:42px}
+        .header-titles h1{font-size:clamp(1.05rem,5vw,1.35rem)}
+        .subtitle-box{font-size:clamp(.78rem,3.6vw,.93rem);padding:2px 12px}
+        .next-prayer-hero{padding:7px 10px}
+        .np-right .np-name{font-size:clamp(1rem,4.5vw,1.25rem)}
+        .np-left{min-width:108px;padding:5px 8px}
+        .np-left .np-count{font-size:clamp(.95rem,4.5vw,1.14rem)}
+        .top-cards-section{padding:7px 8px 2px;flex-shrink:0}
+        .info-card{min-height:0;padding:6px 8px}
+        .card-value{font-size:clamp(.78rem,3.8vw,.93rem)}
+        .card-value.clock-text{font-size:clamp(.88rem,6vw,1.45rem)}
+        .today-prayers{flex:1;min-height:0;padding:7px 8px 4px;display:flex;flex-direction:column}
+        .today-prayers-title{padding:6px 8px;margin-bottom:7px;font-size:clamp(.8rem,3.8vw,.93rem);flex-shrink:0}
+        .today-prayers-grid{flex:1;min-height:0;grid-auto-rows:1fr;gap:6px}
+        .today-prayer{height:auto;min-height:0;padding:6px 4px 4px}
+        .today-prayer .tp-name{font-size:clamp(.85rem,4vw,.98rem)}
+        .today-prayer .tp-time{font-size:clamp(1.05rem,5.5vw,1.28rem)}
+        .today-prayer.next .tp-time{font-size:clamp(1.1rem,5.8vw,1.36rem)}
+        .scroll-hint{flex-shrink:0;padding:2px 0 6px}
+       @media (min-height:760px){
+.app-header{padding:4.2dvh 14px 2.6dvh}
+.next-prayer-card{padding:3.8dvh 14px}
+.np-name{font-size:3.0dvh}
+.np-count{font-size:2.8dvh}
+.top-cards-section{padding:2dvh 8px 1dvh}
+.info-card{padding:2.2dvh 8px;justify-content:center}
+.card-value{font-size:2.4dvh}
+.today-prayers{padding:2.4dvh 8px 1.8dvh}
+.today-prayers-grid{gap:1dvh}
+.today-prayer{gap:1dvh;justify-content:center }
+.today-prayer .tp-icon{width:7.5dvh;height:7.5dvh;font-size:3.6dvh}
+.today-prayer .tp-name{font-size:2.6dvh}
+.today-prayer .tp-time{font-size:3.4dvh}
+.today-prayer .tp-ampm{font-size:1.9dvh}
+.scroll-hint{padding:1.4dvh 0 2dvh}
+}
+ @media (max-height:680px){
+        .star-badge{width:36px;height:36px}
+        .badge-day,.badge-year{font-size:.5rem}
+        .badge-month{font-size:.58rem}
+        .info-card{padding:4px 7px}
+        .card-title{font-size:.68rem}
+        .tp-tag{min-height:15px;height:15px;line-height:15px}
+        }
+        html,body{height:auto !important;overflow-y:auto !important}
+        body{display:block !important;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+        .container{margin:0 auto;overflow:visible !important}
+        .top-view{height:100dvh;min-height:100dvh;overflow:hidden;border-radius:22px 22px 0 0;justify-content:space-evenly}
+        .below-fold,.footer-section{position:relative}
+        @media (min-height:850px){.today-prayers-title{padding:2.2dvh 0}}
+        @media (min-height:850px){.card-value.clock-text{font-size:1.35rem}}
+    </style></head> <body>
+<div class="area-toast" id="area-toast" role="alert">
+    <div class="toast-icon">🔔</div>
+    <div class="toast-body">
+        <div class="toast-title" id="toast-title">تم تحديث المنطقة</div>
+        <div class="toast-desc" id="toast-desc">---</div>
+    </div>
+    <button class="toast-close" type="button" onclick="hideAreaToast()">✕</button>
+</div>
+<div class="welcome-overlay" id="welcome-overlay">
+    <div class="welcome-box">
+        <div style="font-size:2.4rem">🕌</div>
+        <h2>مواقيت الصلاة - ساحل حضرموت</h2>
+        <p>اختر منطقتك في ساحل حضرموت</p>
+        <div class="welcome-grid" id="welcome-grid">
         </div>
-        <button class="toast-close" onclick="hideAreaToast()">✕</button>
-      </div>
-      <div class="welcome-overlay" id="welcome-overlay">
-        <div class="welcome-box">
-          <div style="font-size:2.4rem">🕌</div>
-          <h2>مواقيت الصلاة - ساحل حضرموت</h2>
-          <p>اختر منطقتك في ساحل حضرموت</p>
-          <div class="welcome-grid" id="welcome-grid">
-          </div>
-          <button class="save-btn" id="welcome-save" disabled onclick="saveMyArea()">💾 حفظ منطقتي</button>
-          <div class="welcome-note">   .<br>- برمجة.<br>    عمرمحمدالمحمدي.</div>
+        <button class="save-btn" id="welcome-save" disabled onclick="saveMyArea()">💾 حفظ منطقتي</button>
+        <button class="add-area-btn" type="button" onclick="openCustomAreaModal()">➕ إضافة منطقة مخصصة</button>
+        <div class="welcome-note">.<br>- برمجة.<br>عمرمحمدالمحمدي.</div>
+    </div>
+</div>
+<div class="custom-modal" id="custom-area-modal" role="dialog" aria-modal="true">
+    <div class="custom-modal-box">
+        <div class="custom-modal-title" id="custom-modal-title">➕ إضافة منطقة جديدة</div>
+        <div class="custom-modal-sub">تُحفظ على جهازك فقط ولا تظهر لغيرك</div>
+        <div class="custom-field">
+            <label for="custom-area-name">اسم المنطقة</label>
+            <input class="custom-input" id="custom-area-name" type="text" maxlength="30" placeholder="مثال: روكب أو فوة">
         </div>
-      </div>
-      <div class="container hidden-main" id="main-container">
-        <div class="top-view">
-          <div class="royal-header">
-            <div class="header-top-row">
-              <div class="badge-wrap">
-                <div class="star-badge">
-                  <span class="badge-inner">
-                    <span class="badge-day" id="badge-greg-day">14</span>
-                    <span class="badge-month" id="badge-num1">ديسمبر</span>
-                    <span class="badge-year" id="badge-greg-year">2026</span>
-                  </span>
-                </div>
-              </div>
-              <div class="header-titles">
-                <h1>مواقيت الصلاة</h1>
-                <div class="subtitle-box"> <span id="subtitle">وادي المحمديين</span>
-              </div>
+        <div class="custom-field">
+            <label for="custom-area-diff">فارق التوقيت عن المكلا (بالدقائق)</label>
+            <div class="diff-controls">
+                <button class="diff-step-btn plus" type="button" onclick="stepCustomDiff(1)" title="زيادة دقيقة">+</button>
+                <input class="diff-num-input" id="custom-area-diff" type="number" step="1" min="-180" max="180" value="0" oninput="updateCustomDiffPreview()">
+                <button class="diff-step-btn minus" type="button" onclick="stepCustomDiff(-1)" title="نقص دقيقة">-</button>
             </div>
-            <div class="badge-wrap">
-              <div class="star-badge">
+            <div class="diff-preview" id="custom-diff-preview">نفس توقيت المكلا (0 دقيقة)</div>
+        </div>
+        <div class="custom-modal-btns">
+            <button class="custom-save-btn" type="button" onclick="saveCustomArea()">💾 حفظ</button>
+            <button class="custom-cancel-btn" type="button" onclick="closeCustomAreaModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+<div class="custom-modal" id="delete-confirm-modal" role="dialog" aria-modal="true">
+    <div class="custom-modal-box" style="text-align:center">
+        <div class="custom-modal-title">🗑️ تأكيد حذف المنطقة</div>
+        <div class="custom-modal-sub" id="delete-confirm-text">هل تريد حذف هذه المنطقة من جهازك؟</div>
+        <div class="custom-modal-btns">
+            <button class="custom-danger-btn" id="confirm-delete-btn" type="button">نعم، احذف</button>
+            <button class="custom-cancel-btn" type="button" onclick="closeDeleteConfirmModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+<div class="container hidden-main" id="main-container">
+    <div class="top-view">
+        <div class="royal-header">
+            <div class="header-top-row">
+                <div class="badge-wrap">
+                    <div class="star-badge">
+                <span class="badge-inner">
+                  <span class="badge-day" id="badge-greg-day">14</span>
+                  <span class="badge-month" id="badge-num1">ديسمبر</span>
+                  <span class="badge-year" id="badge-greg-year">2026</span>
+                </span>
+                    </div>
+                </div>
+                <div class="header-titles">
+                    <h1>مواقيت الصلاة</h1>
+                    <div class="subtitle-box">
+                        <span id="subtitle">وادي المحمديين</span>
+                    </div>
+                </div>
+                <div class="badge-wrap">
+                    <div class="star-badge">
                 <span class="badge-inner">
                   <span class="badge-day" id="badge-hijri-day">17</span>
                   <span class="badge-month" id="badge-hijri-num">رجب</span>
                   <span class="badge-year" id="badge-hijri-year">1447</span>
                 </span>
-              </div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="next-prayer-hero">
-            <div class="np-right">
-              <div class="np-label">⏳ الصلاة القادمة</div>
-              <div class="np-name" id="next-name-label">---</div>
-              <div class="np-time" id="next-time">---</div>
+            <div class="next-prayer-hero">
+                <div class="np-right">
+                    <div class="np-label">⏳ الصلاة القادمة</div>
+                    <div class="np-name" id="next-name-label">---</div>
+                    <div class="np-time" id="next-time">---</div>
+                </div>
+                <div class="np-left">
+                    <div class="np-rem-title">المتبقي للأذان</div>
+                    <div class="np-count" id="next-count">--:--:--</div>
+                </div>
             </div>
-            <div class="np-left">
-              <div class="np-rem-title">المتبقي للأذان</div>
-              <div class="np-count" id="next-count">--:--:--</div>
-            </div>
-          </div>
         </div>
         <div class="top-cards-section">
-          <div class="cards-grid-2x2">
-            <div class="info-card">
-              <div class="card-header-row">
-                <div class="card-icon">
-                  <svg viewBox="0 0 24 24">
-                    <rect x="3" y="4" width="18" height="18" rx="2.5">
-                    </rect>
-                    <line x1="16" y1="2" x2="16" y2="6">
-                    </line>
-                    <line x1="8" y1="2" x2="8" y2="6">
-                    </line>
-                    <line x1="3" y1="10" x2="21" y2="10">
-                    </line>
-                  </svg>
+            <div class="cards-grid-2x2">
+                <div class="info-card">
+                    <div class="card-header-row">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2.5">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6">
+                                </line>
+                                <line x1="8" y1="2" x2="8" y2="6">
+                                </line>
+                                <line x1="3" y1="10" x2="21" y2="10">
+                                </line>
+                            </svg>
+                        </div>
+                        <div class="card-title">اليوم</div>
+                    </div>
+                    <div class="card-value" id="day-name">---</div>
                 </div>
-                <div class="card-title">اليوم</div>
-              </div>
-              <div class="card-value" id="day-name">---</div>
-            </div>
-            <div class="info-card">
-              <div class="card-header-row">
-                <div class="card-icon">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9.5">
-                    </circle>
-                    <polyline points="12 6.5 12 12 15.5 14">
-                    </polyline>
-                  </svg>
+                <div class="info-card">
+                    <div class="card-header-row">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9.5">
+                                </circle>
+                                <polyline points="12 6.5 12 12 15.5 14">
+                                </polyline>
+                            </svg>
+                        </div>
+                        <div class="card-title">الساعة الآن</div>
+                    </div>
+                    <div class="card-value clock-text" id="live-clock">--:--:--</div>
                 </div>
-                <div class="card-title">الساعة الآن</div>
-              </div>
-              <div class="card-value clock-text" id="live-clock">--:--:--</div>
-            </div>
-            <div class="info-card">
-              <div class="card-header-row">
-                <div class="card-icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2v2">
-                    </path>
-                    <path d="M6 12c0-3.8 2.7-6.5 6-8 3.3 1.5 6 4.2 6 8">
-                    </path>
-                    <path d="M4 12h16">
-                    </path>
-                  </svg>
+                <div class="info-card">
+                    <div class="card-header-row">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2v2">
+                                </path>
+                                <path d="M6 12c0-3.8 2.7-6.5 6-8 3.3 1.5 6 4.2 6 8">
+                                </path>
+                                <path d="M4 12h16">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="card-title">التاريخ الهجري</div>
+                    </div>
+                    <div class="card-value" id="hijri-date">---</div>
                 </div>
-                <div class="card-title">التاريخ الهجري</div>
-              </div>
-              <div class="card-value" id="hijri-date">---</div>
-            </div>
-            <div class="info-card">
-              <div class="card-header-row">
-                <div class="card-icon">
-                  <svg viewBox="0 0 24 24">
-                    <rect x="3" y="4" width="18" height="18" rx="2.5">
-                    </rect>
-                    <line x1="16" y1="2" x2="16" y2="6">
-                    </line>
-                    <line x1="8" y1="2" x2="8" y2="6">
-                    </line>
-                    <line x1="3" y1="10" x2="21" y2="10">
-                    </line>
-                  </svg>
+                <div class="info-card">
+                    <div class="card-header-row">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2.5">
+                                </rect>
+                                <line x1="16" y1="2" x2="16" y2="6">
+                                </line>
+                                <line x1="8" y1="2" x2="8" y2="6">
+                                </line>
+                                <line x1="3" y1="10" x2="21" y2="10">
+                                </line>
+                            </svg>
+                        </div>
+                        <div class="card-title">التاريخ الميلادي</div>
+                    </div>
+                    <div class="card-value" id="gregorian-date">---</div>
                 </div>
-                <div class="card-title">التاريخ الميلادي</div>
-              </div>
-              <div class="card-value" id="gregorian-date">---</div>
             </div>
-          </div>
         </div>
         <div class="today-prayers">
-          <div class="today-prayers-title">🕌 مواقيت اليوم - <span id="today-prayers-date">---</span>
+            <div class="today-prayers-title">🕌 مواقيت اليوم - <span id="today-prayers-date">---</span>
+            </div>
+            <div class="today-prayers-grid" id="today-prayers-grid">
+                <div class="today-prayer" data-idx="0">
+                    <div class="tp-name">الفجر</div>
+                    <div class="tp-time" id="tp-0">--:--</div>
+                    <span class="tp-tag" id="tp-tag-0">
+            </span>
+                </div>
+                <div class="today-prayer" data-idx="5">
+                    <div class="tp-name">الشروق</div>
+                    <div class="tp-time" id="tp-5">--:--</div>
+                    <span class="tp-tag" id="tp-tag-5">
+            </span>
+                </div>
+                <div class="today-prayer" data-idx="1">
+                    <div class="tp-name">الظهر</div>
+                    <div class="tp-time" id="tp-1">--:--</div>
+                    <span class="tp-tag" id="tp-tag-1">
+            </span>
+                </div>
+                <div class="today-prayer" data-idx="2">
+                    <div class="tp-name">العصر</div>
+                    <div class="tp-time" id="tp-2">--:--</div>
+                    <span class="tp-tag" id="tp-tag-2">
+            </span>
+                </div>
+                <div class="today-prayer" data-idx="3">
+                    <div class="tp-name">المغرب</div>
+                    <div class="tp-time" id="tp-3">--:--</div>
+                    <span class="tp-tag" id="tp-tag-3">
+            </span>
+                </div>
+                <div class="today-prayer" data-idx="4">
+                    <div class="tp-name">العشاء</div>
+                    <div class="tp-time" id="tp-4">--:--</div>
+                    <span class="tp-tag" id="tp-tag-4">
+            </span>
+                </div>
+            </div>
         </div>
-        <div class="today-prayers-grid" id="today-prayers-grid">
-          <div class="today-prayer" data-idx="0">
-            <div class="tp-name">الفجر</div>
-            <div class="tp-time" id="tp-0">--:--</div>
-            <span class="tp-tag" id="tp-tag-0">
-            </span>
-          </div>
-          <div class="today-prayer" data-idx="5">
-            <div class="tp-name"> الشروق</div>
-            <div class="tp-time" id="tp-5">--:--</div>
-            <span class="tp-tag" id="tp-tag-5">
-            </span>
-          </div>
-          <div class="today-prayer" data-idx="1">
-            <div class="tp-name">الظهر</div>
-            <div class="tp-time" id="tp-1">--:--</div>
-            <span class="tp-tag" id="tp-tag-1">
-            </span>
-          </div>
-          <div class="today-prayer" data-idx="2">
-            <div class="tp-name">العصر</div>
-            <div class="tp-time" id="tp-2">--:--</div>
-            <span class="tp-tag" id="tp-tag-2">
-            </span>
-          </div>
-          <div class="today-prayer" data-idx="3">
-            <div class="tp-name">المغرب</div>
-            <div class="tp-time" id="tp-3">--:--</div>
-            <span class="tp-tag" id="tp-tag-3">
-            </span>
-          </div>
-          <div class="today-prayer" data-idx="4">
-            <div class="tp-name">العشاء</div>
-            <div class="tp-time" id="tp-4">--:--</div>
-            <span class="tp-tag" id="tp-tag-4">
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="scroll-hint">⬆️ اسحب إلى الاعلى لعرض جدول الشهر والمناطق ⬆️</div>
+        <div class="scroll-hint">⬆️ اسحب إلى الاعلى لعرض جدول الشهر والمناطق ⬆️</div>
     </div>
     <div class="below-fold">
-      <button class="toggle-table-btn" id="toggle-table-btn" onclick="toggleTable()">📅 عرض جدول مواقيت الشهر - اضغط هنا</button>
-      <div class="tables-wrapper" id="tables-wrapper">
-        <div class="table-title">📋 جدول شهر <span id="table-month-name">---</span> - <span id="table-area-name">---</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>التاريخ</th>
-            <th>الفجر</th>
-            <th>الشروق</th>
-            <th>الظهر</th>
-            <th>العصر</th>
-            <th>المغرب</th>
-            <th>العشاء</th>
-          </tr>
-        </thead>
-        <tbody id="table-all">
-        </tbody>
-      </table>
-    </div>
-    <div class="auto-badge">وضع تلقائي: <span id="auto-status">يعرض الشهر الحالي - وينتقل تلقائياً عند انتهاء الشهر</span>
-  </div>
-  <div class="months-grid" id="months-grid">
-  </div>
-  <div class="btns">
-    <button class="btn-yellow" id="btn-next">الانتقال للشهر التالي ➡️ <span id="next-name">
+        <button class="toggle-table-btn" id="toggle-table-btn" onclick="toggleTable()">📅 عرض جدول مواقيت الشهر - اضغط هنا</button>
+        <div class="tables-wrapper" id="tables-wrapper">
+            <div class="table-title">📋 جدول شهر <span id="table-month-name">---</span> - <span id="table-area-name">---</span>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>الفجر</th>
+                    <th>الشروق</th>
+                    <th>الظهر</th>
+                    <th>العصر</th>
+                    <th>المغرب</th>
+                    <th>العشاء</th>
+                </tr>
+                </thead>
+                <tbody id="table-all">
+                </tbody>
+            </table>
+        </div>
+        <div class="auto-badge">وضع تلقائي: <span id="auto-status">يعرض الشهر الحالي - وينتقل تلقائياً عند انتهاء الشهر</span>
+        </div>
+        <div class="months-grid" id="months-grid">
+        </div>
+        <div class="btns">
+            <button class="btn-yellow" id="btn-next">الانتقال للشهر التالي ➡️ <span id="next-name">
     </span>
-  </button>
-  <button class="btn-white" id="btn-prev">⬅️ الرجوع للشهر السابق - <span id="prev-name">
+            </button>
+            <button class="btn-white" id="btn-prev">⬅️ الرجوع للشهر السابق - <span id="prev-name">
   </span>
-</button>
-<button class="btn-white" id="btn-today">📅 العودة للشهر الحالي</button>
-<a class="btn-white" href="azkar.html"> ( إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا )</a>
-</div>
-<div class="areas-section">
-  <div class="areas-title"> مواقيت المناطق - <span>ساحل حضرموت</span>
-</div>
-<div class="areas-subhint">اختر المنطقة   المناسبة لك</div>
-<div class="areas-grid" id="areas-grid">
-</div>
-<div class="area-current" id="area-current">المنطقة الحالية: <span id="area-current-name">وادي المحمديين</span>
-</div>
-<button class="change-btn" onclick="openWelcome(true)">🔄 تغيير المنطقة / المدينة</button>
-</div>
-</div>
-<div class="footer-section">
-  <div class="note-box">
-    <span>ملاحظة:</span> <span id="footer-note">تم تسجيل فارق التوقيت عن مدينة المكلا بزيادة دقيقتين</span>
-  </div>
-  <div class="designer-credit">تصميم: <span>عمر محمد المحمدي</span>
-</div>
-</div>
+            </button>
+            <button class="btn-white" id="btn-today">📅 العودة للشهر الحالي</button>
+            <div class="ramadan-card" id="ramadan-card">
+                <div id="ramadan-before-view">
+                    <div class="ramadan-countdown-title">🌙 باقي على رمضان <span class="ramadan-days-num" id="ramadan-days-left">--</span> يوم</div>
+                    <div class="ramadan-dua">اللهم بلغنا رمضان</div>
+                </div>
+                <div id="ramadan-active-view" style="display:none">
+                    <button class="ramadan-toggle-btn" id="ramadan-toggle-btn" type="button" onclick="toggleRamadanImsakiya()">🌙 إمساكية شهر رمضان المبارك - اضغط هنا</button>
+                </div>
+            </div>
+            <div class="ramadan-imsakiya-box" id="ramadan-imsakiya-box">
+                <div class="ramadan-header-title">🌙 إمساكية شهر رمضان المبارك <span id="ramadan-hijri-year-title">
+  </span>
+                    <br>المنطقة: <span id="ramadan-area-title">---</span>
+                </div>
+                <div class="ramadan-table-scroll">
+                    <table class="ramadan-table">
+                        <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>الهجري</th>
+                            <th>الميلادي</th>
+                            <th>الفجر</th>
+                            <th>الشروق</th>
+                            <th>الظهر</th>
+                            <th>العصر</th>
+                            <th>المغرب</th>
+                            <th>العشاء</th>
+                        </tr>
+                        </thead>
+                        <tbody id="ramadan-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ramadan-footer-info">
+                    <div class="ramadan-footer-area">المنطقة المختارة: <span id="ramadan-footer-area-name">وادي المحمديين</span>
+                    </div>
+                    <div class="ramadan-footer-credit">من إعداد وتصميم عمر محمد المحمدي <span>772991318</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="areas-section">
+            <div class="areas-title">مواقيت المناطق - <span>ساحل حضرموت</span>
+            </div>
+            <div class="areas-subhint">اختر المنطقة المناسبة لك أو أضف منطقتك الخاصة</div>
+            <div class="areas-grid" id="areas-grid">
+            </div>
+            <button class="add-area-btn" type="button" onclick="openCustomAreaModal()">➕ إضافة منطقة مخصصة</button>
+            <div class="area-current" id="area-current">المنطقة الحالية: <span id="area-current-name">وادي المحمديين</span>
+            </div>
+            <button class="change-btn" onclick="openWelcome(true)">🔄 تغيير المنطقة / المدينة</button>
+        </div>
+    </div>
+    <div class="footer-section">
+        <div class="note-box">
+            <span>ملاحظة:</span> <span id="footer-note">تم تسجيل فارق التوقيت عن مدينة المكلا بزيادة دقيقتين</span>
+        </div>
+        <div class="designer-credit">تصميم: <span>عمر محمد المحمدي</span>
+        </div>
+    </div>
 </div>
 <script>
-const MONTH_NAMES=["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-const PRAYER_NAMES=["الفجر","الظهر","العصر","المغرب","العشاء"];
-const AREAS=[
-{id:"muhammadiyin",name:"وادي المحمديين",short:"وادي المحمديين",diff:0},
-{id:"mukalla",name:"مدينة المكلا",short:"المكلا",diff:-2},
-{id:"rayda",name:"قصيعر قصيعر",short:"قصيعر",diff:-7},
-{id:"hami",name:"الحامي",short:"الحامي",diff:-5},
-{id:"dais",name:"الديس الشرقية",short:"الديس",diff:-5},
-{id:"shihr",name:"الشحر",short:"الشحر",diff:-4},
-{id:"shuhair",name:"شحير",short:"شحير",diff:-3},
-{id:"ghail",name:"غيل باوزير",short:"غيل باوزير",diff:-3},
-{id:"brom",name:"بروم",short:"بروم",diff:-1},
-{id:"maifa",name:"ميفع",short:"ميفع",diff:0},
-{id:"sadara",name:"الصدارة حجر",short:"الصدارة",diff:2},
-];
-const SUNRISE_MUKALLA={
-1:["6:07","6:08","6:08","6:08","6:09","6:09","6:09","6:10","6:10","6:10","6:10","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:12","6:12","6:12","6:12","6:11","6:11","6:11","6:11","6:11","6:11","6:11"],
-2:["6:11","6:10","6:10","6:10","6:10","6:10","6:09","6:09","6:09","6:08","6:08","6:08","6:07","6:07","6:06","6:06","6:06","6:05","6:05","6:04","6:04","6:03","6:03","6:02","6:02","6:01","6:00","6:00"],
-3:["5:59","5:59","5:58","5:57","5:57","5:56","5:56","5:55","5:54","5:54","5:53","5:52","5:52","5:51","5:50","5:50","5:49","5:48","5:47","5:47","5:46","5:45","5:45","5:44","5:43","5:42","5:42","5:41","5:40","5:40","5:39"],
-4:["5:38","5:38","5:37","5:36","5:35","5:35","5:34","5:33","5:33","5:32","5:31","5:31","5:30","5:29","5:29","5:28","5:28","5:27","5:26","5:26","5:25","5:25","5:24","5:24","5:23","5:22","5:22","5:21","5:21","5:20"],
-5:["5:20","5:20","5:19","5:19","5:18","5:18","5:17","5:17","5:17","5:16","5:16","5:16","5:15","5:15","5:15","5:15","5:14","5:14","5:14","5:14","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:12","5:12","5:12"],
-6:["5:12","5:12","5:12","5:12","5:12","5:12","5:12","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:14","5:14","5:14","5:14","5:14","5:15","5:15","5:15","5:15","5:15","5:16","5:16","5:16","5:16","5:17"],
-7:["5:17","5:17","5:18","5:18","5:18","5:18","5:19","5:19","5:19","5:20","5:20","5:20","5:21","5:21","5:21","5:21","5:22","5:22","5:22","5:23","5:23","5:23","5:23","5:24","5:24","5:24","5:25","5:25","5:25","5:25","5:26"],
-8:["5:26","5:26","5:26","5:26","5:27","5:27","5:27","5:27","5:28","5:28","5:28","5:28","5:28","5:28","5:29","5:29","5:29","5:29","5:29","5:29","5:29","5:29","5:30","5:30","5:30","5:30","5:30","5:30","5:30","5:30","5:30"],
-9:["5:30","5:30","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:32","5:32","5:32","5:32","5:32","5:32","5:32","5:32"],
-10:["5:32","5:32","5:32","5:32","5:32","5:33","5:33","5:33","5:33","5:33","5:33","5:33","5:33","5:34","5:34","5:34","5:34","5:34","5:34","5:35","5:35","5:35","5:35","5:36","5:36","5:36","5:36","5:37","5:37","5:37","5:37"],
-11:["5:38","5:38","5:38","5:39","5:39","5:39","5:40","5:40","5:41","5:41","5:41","5:42","5:42","5:43","5:43","5:44","5:44","5:45","5:45","5:46","5:46","5:47","5:47","5:48","5:48","5:49","5:49","5:50","5:50","5:51"],
-12:["5:51","5:52","5:53","5:53","5:54","5:54","5:55","5:55","5:56","5:56","5:57","5:58","5:58","5:59","5:59","6:00","6:00","6:01","6:01","6:02","6:02","6:03","6:03","6:04","6:04","6:05","6:05","6:06","6:06","6:06","6:07"]
-};
-function getSunriseForArea(m,d){
-  const base=SUNRISE_MUKALLA[m][d-1];
-  if(!base) return "--:--";
-  const diffVsMukalla = getArea().diff - (-2);
-  let [h,mi]=base.split(":").map(Number);
-  let total=h*60+mi+diffVsMukalla;
-  total=((total%1440)+1440)%1440;
-  return Math.floor(total/60)+":"+String(total%60).padStart(2,"0");
-}
-let currentAreaId = localStorage.getItem("prayer_area") || "muhammadiyin";
-let tempAreaId = currentAreaId;
-let isChanging = false;
-let tableVisible = false;
-function getArea(){ return AREAS.find(a=>a.id===currentAreaId) || AREAS[0]; }
-function showMain(){ document.getElementById("main-container").classList.remove("hidden-main"); }
-function hideMain(){ document.getElementById("main-container").classList.add("hidden-main"); }
-function getFooterNote(){
-  const a=getArea();
-  const diffVsMukalla = a.diff - (-2);
-  if(a.id==="mukalla") return "التوقيت هو - مدينة المكلا";
-  if(diffVsMukalla===0) return "التوقيت هو - نفس توقيت مدينة المكلا";
-  if(diffVsMukalla>0) return `تم تسجيل فارق التوقيت عن مدينة المكلا بزيادة ${diffVsMukalla} ${diffVsMukalla===2?"دقيقتين":diffVsMukalla===1?"دقيقة":"دقائق"}`;
-  const v=Math.abs(diffVsMukalla);
-  return `تم تسجيل فارق التوقيت عن مدينة المكلا بنقص ${v} ${v===2?"دقيقتين":v===1?"دقيقة":"دقائق"}`;
-}
-let toastTimer=null;
-function getAreaDiffBadge(a){
-  const d=a.diff-(-2);
-  if(a.id==="mukalla")return"التوقيت الرسمي";
-  if(d===0)return"نفس المكلا";
-  return d>0?`+${d} د عن المكلا`:`${d} د عن المكلا`;
-}
-function getFooterNoteFor(a){
-  const diffVsMukalla=a.diff-(-2);
-  if(a.id==="mukalla")return"التوقيت هو - مدينة المكلا (المرجع الأساسي للساحل)";
-  if(diffVsMukalla===0)return"التوقيت هو - نفس توقيت مدينة المكلا (فارق 0 دقيقة)";
-  if(diffVsMukalla>0)return`فارق التوقيت عن مدينة المكلا: بزيادة ${diffVsMukalla} دقائق (+${diffVsMukalla})`;
-  return`فارق التوقيت عن مدينة المكلا: بنقص ${Math.abs(diffVsMukalla)} دقائق (${diffVsMukalla})`;
-}
-function showAreaToast(title,desc){
-  const toast=document.getElementById("area-toast");
-  document.getElementById("toast-title").textContent=title;
-  document.getElementById("toast-desc").textContent=desc;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.classList.remove("show"),4800);
-}
-function hideAreaToast(){document.getElementById("area-toast").classList.remove("show");}
-function buildWelcome(){
-  const g=document.getElementById("welcome-grid"); g.innerHTML="";
-  AREAS.forEach(a=>{
-    const d=document.createElement("div"); d.className="welcome-area"+(a.id===tempAreaId?" selected":"");
-    d.innerHTML=`<div class="w-name">${a.short}</div><div class="w-diff">${getAreaDiffBadge(a)}</div>`;
-    d.onclick=()=>{ tempAreaId=a.id; document.querySelectorAll(".welcome-area").forEach(x=>x.classList.remove("selected")); d.classList.add("selected"); document.getElementById("welcome-save").disabled=false; };
-    g.appendChild(d);
-  });
-  document.getElementById("welcome-save").disabled = !tempAreaId;
-  document.getElementById("welcome-save").textContent = isChanging ? "💾 حفظ التغيير" : "💾 حفظ منطقتي";
-}
-function openWelcome(changing){
-  isChanging = !!changing;
-  tempAreaId = currentAreaId;
-  buildWelcome();
-  document.getElementById("welcome-overlay").classList.add("show");
-  window.scrollTo(0,0);
-}
-function saveMyArea(){
-  if(!tempAreaId){ alert("اختر منطقتك أولا"); return; }
-  currentAreaId = tempAreaId;
-  localStorage.setItem("prayer_area", currentAreaId);
-  localStorage.setItem("prayer_area_chosen","1");
-  document.getElementById("welcome-overlay").classList.remove("show");
-  showMain();
-  buildAreas(); showMonth(displayedMonth); updateClock();
-  const a=getArea();
-  showAreaToast(`✅ تم تفعيل مواقيت: ${a.short}`,getFooterNoteFor(a));
-}
-function checkFirstTime(){
-  const chosen = localStorage.getItem("prayer_area_chosen");
-  if(!chosen){
-    hideMain();
-    tempAreaId = null;
-    isChanging = false;
-    buildWelcome();
-    document.getElementById("welcome-overlay").classList.add("show");
-  } else {
-    showMain();
-  }
-}
-function toggleTable(){
-  tableVisible = !tableVisible;
-  const w=document.getElementById("tables-wrapper");
-  const btn=document.getElementById("toggle-table-btn");
-  if(tableVisible){ w.classList.add("show"); btn.textContent="❌ اخفاء الجدول - عرض مواقيت اليوم فقط"; w.scrollIntoView({behavior:"smooth",block:"start"}); }
-  else { w.classList.remove("show"); btn.textContent="📅 عرض جدول الشهر - اضغط هنا"; }
-}
-function showTableForMonth(){
-  if(!tableVisible){ tableVisible=true; document.getElementById("tables-wrapper").classList.add("show"); document.getElementById("toggle-table-btn").textContent="❌ اخفاء الجدول - عرض مواقيت اليوم فقط"; }
-  document.getElementById("tables-wrapper").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function shiftTime(timeStr, idx, diff){
-  if(!diff) return timeStr;
-  let [h,m]=timeStr.split(":").map(Number);
-  let h24 = h;
-  if(idx===1){ h24 = h; }
-  else if(idx===0){ h24 = h; }
-  else { h24 = h+12; }
-  let total = h24*60 + m + diff;
-  let nh24 = ((total % 1440)+1440)%1440;
-  let nh = Math.floor(nh24/60), nm = nh24%60;
-  let displayH;
-  if(idx===0){ displayH = nh; if(displayH===0) displayH=12; }
-  else if(idx===1){ displayH = nh; if(displayH===0) displayH=12; }
-  else { displayH = nh>12 ? nh-12 : (nh===0?12:nh); }
-  return displayH+":"+String(nm).padStart(2,"0");
-}
-function shiftRow(row, diff){ return row.map((t,i)=>shiftTime(t,i,diff)); }
-const ALL={
-1:[["4:54","11:51","3:03","5:30","6:39"],["4:54","11:51","3:04","5:31","6:40"],["4:55","11:52","3:04","5:31","6:40"],["4:55","11:52","3:05","5:32","6:41"],["4:55","11:53","3:05","5:33","6:41"],["4:56","11:53","3:06","5:33","6:42"],["4:56","11:54","3:06","5:34","6:43"],["4:57","11:54","3:07","5:34","6:43"],["4:57","11:54","3:07","5:35","6:44"],["4:57","11:55","3:08","5:36","6:44"],["4:57","11:55","3:09","5:36","6:45"],["4:58","11:56","3:09","5:37","6:45"],["4:58","11:56","3:10","5:37","6:46"],["4:58","11:56","3:10","5:38","6:46"],["4:59","11:57","3:11","5:38","6:47"],["4:59","11:57","3:11","5:39","6:47"],["4:59","11:57","3:12","5:40","6:47"],["4:59","11:58","3:12","5:40","6:48"],["4:59","11:58","3:12","5:41","6:48"],["4:59","11:58","3:13","5:41","6:49"],["5:00","11:59","3:13","5:42","6:49"],["5:00","11:59","3:14","5:42","6:50"],["5:00","11:59","3:14","5:43","6:50"],["5:00","11:59","3:15","5:43","6:51"],["5:00","12:00","3:15","5:44","6:51"],["5:00","12:00","3:15","5:44","6:51"],["5:00","12:00","3:16","5:45","6:52"],["5:00","12:00","3:16","5:45","6:52"],["5:00","12:00","3:16","5:46","6:53"],["5:00","12:01","3:17","5:46","6:53"],["5:00","12:01","3:17","5:47","6:53"]],
-2:[["5:00","12:01","3:17","5:47","6:54"],["5:00","12:01","3:18","5:48","6:54"],["5:00","12:01","3:18","5:48","6:54"],["5:00","12:01","3:18","5:48","6:55"],["4:59","12:01","3:18","5:49","6:55"],["4:59","12:01","3:19","5:49","6:55"],["4:59","12:01","3:19","5:50","6:56"],["4:59","12:01","3:19","5:50","6:56"],["4:59","12:01","3:19","5:50","6:56"],["4:58","12:01","3:19","5:51","6:56"],["4:58","12:01","3:19","5:51","6:57"],["4:58","12:01","3:20","5:51","6:57"],["4:58","12:01","3:20","5:52","6:57"],["4:57","12:01","3:20","5:52","6:57"],["4:57","12:01","3:20","5:52","6:58"],["4:57","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:54","6:59"],["4:55","12:01","3:20","5:54","6:59"],["4:55","12:01","3:20","5:54","6:59"],["4:54","12:01","3:20","5:54","6:59"],["4:54","12:01","3:20","5:55","6:59"],["4:53","12:00","3:20","5:55","7:00"],["4:53","12:00","3:20","5:55","7:00"],["4:52","12:00","3:19","5:55","7:00"],["4:52","12:00","3:19","5:56","7:00"],["4:51","12:00","3:19","5:56","7:00"]],
-3:[["4:51","12:00","3:19","5:56","7:00"],["4:50","11:59","3:19","5:56","7:01"],["4:50","11:59","3:19","5:56","7:01"],["4:49","11:59","3:18","5:57","7:01"],["4:48","11:59","3:18","5:57","7:01"],["4:48","11:58","3:18","5:57","7:01"],["4:47","11:58","3:18","5:57","7:01"],["4:47","11:58","3:17","5:57","7:01"],["4:46","11:58","3:17","5:57","7:02"],["4:45","11:57","3:17","5:58","7:02"],["4:45","11:57","3:16","5:58","7:02"],["4:44","11:57","3:16","5:58","7:02"],["4:43","11:57","3:16","5:58","7:02"],["4:43","11:56","3:15","5:58","7:02"],["4:42","11:56","3:15","5:58","7:02"],["4:41","11:56","3:15","5:58","7:02"],["4:41","11:56","3:14","5:58","7:03"],["4:40","11:55","3:14","5:59","7:03"],["4:39","11:55","3:13","5:59","7:03"],["4:39","11:55","3:13","5:59","7:03"],["4:38","11:54","3:12","5:59","7:03"],["4:37","11:54","3:12","5:59","7:03"],["4:36","11:54","3:12","5:59","7:03"],["4:36","11:53","3:11","5:59","7:04"],["4:35","11:53","3:11","5:59","7:04"],["4:34","11:53","3:10","5:59","7:04"],["4:33","11:53","3:09","6:00","7:04"],["4:33","11:52","3:09","6:00","7:04"],["4:32","11:52","3:08","6:00","7:04"],["4:31","11:52","3:08","6:00","7:04"],["4:30","11:51","3:07","6:00","7:05"]],
-4:[["4:29","11:51","3:07","6:00","7:05"],["4:29","11:51","3:06","6:00","7:05"],["4:28","11:50","3:06","6:00","7:05"],["4:27","11:50","3:05","6:00","7:05"],["4:26","11:50","3:04","6:01","7:05"],["4:26","11:50","3:04","6:01","7:06"],["4:25","11:49","3:03","6:01","7:06"],["4:24","11:49","3:02","6:01","7:06"],["4:23","11:49","3:02","6:01","7:06"],["4:23","11:49","3:01","6:01","7:06"],["4:22","11:48","3:01","6:01","7:07"],["4:21","11:48","3:00","6:01","7:07"],["4:20","11:48","2:59","6:02","7:07"],["4:20","11:47","2:59","6:02","7:07"],["4:19","11:47","2:58","6:02","7:08"],["4:18","11:47","2:57","6:02","7:08"],["4:17","11:47","2:57","6:02","7:08"],["4:17","11:47","2:56","6:02","7:08"],["4:16","11:46","2:55","6:02","7:09"],["4:15","11:46","2:55","6:03","7:09"],["4:15","11:46","2:54","6:03","7:09"],["4:14","11:46","2:53","6:03","7:10"],["4:13","11:46","2:53","6:03","7:10"],["4:12","11:45","2:52","6:03","7:10"],["4:12","11:45","2:51","6:03","7:10"],["4:11","11:45","2:51","6:04","7:11"],["4:10","11:45","2:50","6:04","7:11"],["4:10","11:45","2:49","6:04","7:11"],["4:09","11:45","2:49","6:04","7:12"],["4:09","11:44","2:50","6:05","7:12"]],
-5:[["4:08","11:44","2:50","6:05","7:12"],["4:07","11:44","2:51","6:05","7:13"],["4:07","11:44","2:51","6:05","7:13"],["4:06","11:44","2:52","6:05","7:14"],["4:06","11:44","2:53","6:06","7:14"],["4:05","11:44","2:53","6:06","7:14"],["4:05","11:44","2:54","6:06","7:15"],["4:04","11:44","2:54","6:06","7:15"],["4:03","11:44","2:55","6:07","7:16"],["4:03","11:44","2:55","6:07","7:16"],["4:03","11:44","2:56","6:07","7:16"],["4:02","11:44","2:57","6:08","7:17"],["4:02","11:44","2:57","6:08","7:17"],["4:01","11:44","2:58","6:08","7:18"],["4:01","11:44","2:58","6:08","7:18"],["4:00","11:44","2:59","6:09","7:18"],["4:00","11:44","2:59","6:09","7:19"],["4:00","11:44","3:00","6:09","7:19"],["3:59","11:44","3:00","6:10","7:20"],["3:59","11:44","3:01","6:10","7:20"],["3:59","11:44","3:01","6:10","7:21"],["3:58","11:44","3:02","6:11","7:21"],["3:58","11:44","3:02","6:11","7:21"],["3:58","11:44","3:03","6:11","7:22"],["3:57","11:44","3:03","6:11","7:22"],["3:57","11:44","3:04","6:12","7:23"],["3:57","11:44","3:04","6:12","7:23"],["3:57","11:44","3:04","6:12","7:24"],["3:57","11:45","3:05","6:13","7:24"],["3:56","11:45","3:05","6:13","7:24"],["3:56","11:45","3:06","6:13","7:25"]],
-6:[["3:56","11:45","3:06","6:14","7:25"],["3:56","11:45","3:07","6:14","7:26"],["3:56","11:45","3:07","6:14","7:26"],["3:56","11:45","3:07","6:15","7:26"],["3:56","11:46","3:08","6:15","7:27"],["3:56","11:46","3:08","6:15","7:27"],["3:56","11:46","3:08","6:16","7:28"],["3:56","11:46","3:09","6:16","7:28"],["3:56","11:46","3:09","6:16","7:28"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:11","6:17","7:30"],["3:56","11:47","3:11","6:18","7:30"],["3:56","11:48","3:11","6:18","7:30"],["3:56","11:48","3:11","6:18","7:31"],["3:57","11:48","3:12","6:18","7:31"],["3:57","11:48","3:12","6:19","7:31"],["3:57","11:49","3:12","6:19","7:31"],["3:57","11:49","3:12","6:19","7:32"],["3:57","11:49","3:13","6:19","7:32"],["3:57","11:49","3:13","6:20","7:32"],["3:58","11:49","3:13","6:20","7:32"],["3:58","11:50","3:13","6:20","7:32"],["3:58","11:50","3:13","6:20","7:33"],["3:59","11:50","3:14","6:20","7:33"],["3:59","11:50","3:14","6:20","7:33"],["3:59","11:50","3:14","6:21","7:33"],["3:59","11:51","3:14","6:21","7:33"],["4:00","11:51","3:14","6:21","7:33"]],
-7:[["4:00","11:51","3:14","6:21","7:33"],["4:00","11:51","3:14","6:21","7:33"],["4:01","11:51","3:14","6:21","7:33"],["4:01","11:52","3:14","6:21","7:33"],["4:01","11:52","3:14","6:21","7:33"],["4:02","11:52","3:14","6:21","7:33"],["4:02","11:52","3:14","6:21","7:33"],["4:03","11:52","3:14","6:21","7:33"],["4:03","11:52","3:14","6:21","7:33"],["4:03","11:53","3:14","6:21","7:33"],["4:04","11:53","3:14","6:21","7:33"],["4:04","11:53","3:14","6:21","7:33"],["4:05","11:53","3:13","6:21","7:32"],["4:05","11:53","3:13","6:21","7:32"],["4:05","11:53","3:13","6:21","7:32"],["4:06","11:53","3:13","6:21","7:32"],["4:06","11:53","3:13","6:21","7:32"],["4:07","11:53","3:12","6:21","7:31"],["4:07","11:53","3:12","6:20","7:31"],["4:07","11:54","3:12","6:20","7:31"],["4:08","11:54","3:11","6:20","7:30"],["4:08","11:54","3:11","6:20","7:30"],["4:09","11:54","3:11","6:20","7:30"],["4:09","11:54","3:10","6:19","7:29"],["4:09","11:54","3:10","6:19","7:29"],["4:10","11:54","3:09","6:19","7:29"],["4:10","11:54","3:09","6:19","7:28"],["4:11","11:54","3:08","6:18","7:28"],["4:11","11:54","3:08","6:18","7:27"],["4:11","11:54","3:07","6:18","7:27"],["4:12","11:54","3:07","6:17","7:26"]],
-8:[["4:12","11:53","3:06","6:17","7:26"],["4:13","11:53","3:05","6:17","7:25"],["4:13","11:53","3:05","6:16","7:25"],["4:13","11:53","3:04","6:16","7:24"],["4:14","11:53","3:03","6:15","7:24"],["4:14","11:53","3:03","6:15","7:23"],["4:14","11:53","3:02","6:15","7:23"],["4:15","11:53","3:01","6:14","7:22"],["4:15","11:53","3:00","6:14","7:22"],["4:15","11:53","2:59","6:13","7:21"],["4:16","11:52","2:58","6:13","7:20"],["4:16","11:52","2:57","6:12","7:20"],["4:16","11:52","2:57","6:12","7:19"],["4:17","11:52","2:57","6:11","7:18"],["4:17","11:52","2:57","6:11","7:18"],["4:17","11:51","2:57","6:10","7:17"],["4:17","11:51","2:57","6:09","7:16"],["4:18","11:51","2:58","6:09","7:16"],["4:18","11:51","2:58","6:08","7:15"],["4:18","11:51","2:58","6:08","7:14"],["4:19","11:50","2:58","6:07","7:13"],["4:19","11:50","2:59","6:06","7:13"],["4:19","11:50","2:59","6:06","7:12"],["4:19","11:50","2:59","6:05","7:11"],["4:19","11:49","2:59","6:05","7:10"],["4:20","11:49","2:59","6:04","7:10"],["4:20","11:49","2:59","6:03","7:09"],["4:20","11:48","2:59","6:03","7:08"],["4:20","11:48","2:59","6:02","7:07"],["4:20","11:48","3:00","6:01","7:07"],["4:21","11:47","3:00","6:00","7:06"]],
-9:[["4:21","11:47","3:00","6:00","7:05"],["4:21","11:47","3:00","5:59","7:04"],["4:21","11:47","3:00","5:58","7:03"],["4:21","11:46","3:00","5:58","7:03"],["4:21","11:46","3:00","5:57","7:02"],["4:22","11:46","3:00","5:56","7:01"],["4:22","11:45","3:00","5:55","7:00"],["4:22","11:45","3:00","5:55","6:59"],["4:22","11:45","3:00","5:54","6:59"],["4:22","11:44","3:00","5:53","6:58"],["4:22","11:44","2:59","5:52","6:57"],["4:22","11:43","2:59","5:52","6:56"],["4:22","11:43","2:59","5:51","6:55"],["4:22","11:43","2:59","5:50","6:55"],["4:23","11:42","2:59","5:49","6:54"],["4:23","11:42","2:59","5:49","6:53"],["4:23","11:42","2:59","5:48","6:52"],["4:23","11:41","2:59","5:47","6:51"],["4:23","11:41","2:58","5:46","6:51"],["4:23","11:41","2:58","5:46","6:50"],["4:23","11:40","2:58","5:45","6:49"],["4:23","11:40","2:58","5:44","6:48"],["4:23","11:40","2:58","5:43","6:47"],["4:23","11:39","2:57","5:43","6:47"],["4:23","11:39","2:57","5:42","6:46"],["4:23","11:39","2:57","5:41","6:45"],["4:24","11:38","2:57","5:40","6:44"],["4:24","11:38","2:57","5:40","6:44"],["4:24","11:38","2:56","5:39","6:43"],["4:24","11:37","2:56","5:38","6:42"]],
-10:[["4:24","11:37","2:56","5:37","6:42"],["4:24","11:37","2:56","5:37","6:41"],["4:24","11:36","2:55","5:36","6:40"],["4:24","11:36","2:55","5:35","6:39"],["4:24","11:36","2:55","5:35","6:39"],["4:24","11:35","2:55","5:34","6:38"],["4:24","11:35","2:54","5:33","6:37"],["4:24","11:35","2:54","5:33","6:37"],["4:24","11:34","2:54","5:32","6:36"],["4:25","11:34","2:54","5:31","6:36"],["4:25","11:34","2:53","5:31","6:35"],["4:25","11:34","2:53","5:30","6:34"],["4:25","11:33","2:53","5:29","6:34"],["4:25","11:33","2:52","5:29","6:33"],["4:25","11:33","2:52","5:28","6:33"],["4:25","11:33","2:52","5:27","6:32"],["4:25","11:33","2:52","5:27","6:32"],["4:25","11:32","2:51","5:26","6:31"],["4:26","11:32","2:51","5:26","6:30"],["4:26","11:32","2:51","5:25","6:30"],["4:26","11:32","2:51","5:25","6:30"],["4:26","11:32","2:50","5:24","6:29"],["4:26","11:32","2:50","5:24","6:29"],["4:26","11:31","2:50","5:23","6:28"],["4:26","11:31","2:50","5:23","6:28"],["4:27","11:31","2:50","5:22","6:27"],["4:27","11:31","2:49","5:22","6:27"],["4:27","11:31","2:49","5:21","6:27"],["4:27","11:31","2:49","5:21","6:26"],["4:27","11:31","2:49","5:20","6:26"],["4:28","11:31","2:49","5:20","6:26"]],
-11:[["4:28","11:31","2:48","5:20","6:25"],["4:28","11:31","2:48","5:19","6:25"],["4:28","11:31","2:48","5:19","6:25"],["4:29","11:31","2:48","5:19","6:25"],["4:29","11:31","2:48","5:18","6:24"],["4:29","11:31","2:48","5:18","6:24"],["4:29","11:31","2:48","5:18","6:24"],["4:30","11:31","2:48","5:18","6:24"],["4:30","11:31","2:47","5:17","6:24"],["4:30","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:23"],["4:31","11:32","2:47","5:16","6:23"],["4:32","11:32","2:47","5:16","6:23"],["4:32","11:32","2:47","5:16","6:23"],["4:33","11:32","2:47","5:16","6:23"],["4:33","11:32","2:47","5:16","6:23"],["4:33","11:33","2:47","5:16","6:23"],["4:34","11:33","2:48","5:16","6:24"],["4:34","11:33","2:48","5:16","6:24"],["4:35","11:33","2:48","5:16","6:24"],["4:35","11:34","2:48","5:16","6:24"],["4:35","11:34","2:48","5:16","6:24"],["4:36","11:34","2:48","5:16","6:24"],["4:36","11:34","2:48","5:16","6:24"],["4:37","11:35","2:49","5:16","6:25"],["4:37","11:35","2:49","5:16","6:25"],["4:38","11:36","2:49","5:17","6:25"],["4:38","11:36","2:49","5:17","6:25"]],
-12:[["4:39","11:36","2:49","5:17","6:26"],["4:39","11:37","2:50","5:17","6:26"],["4:39","11:37","2:50","5:17","6:26"],["4:40","11:37","2:50","5:18","6:26"],["4:40","11:38","2:51","5:18","6:27"],["4:41","11:38","2:51","5:18","6:27"],["4:41","11:39","2:51","5:19","6:27"],["4:42","11:39","2:52","5:19","6:28"],["4:42","11:40","2:52","5:19","6:28"],["4:43","11:40","2:52","5:20","6:29"],["4:44","11:40","2:53","5:20","6:29"],["4:44","11:41","2:53","5:20","6:29"],["4:45","11:41","2:54","5:21","6:30"],["4:45","11:42","2:54","5:21","6:30"],["4:46","11:42","2:54","5:21","6:31"],["4:46","11:43","2:55","5:22","6:31"],["4:47","11:43","2:55","5:22","6:32"],["4:47","11:44","2:56","5:23","6:32"],["4:48","11:44","2:56","5:23","6:33"],["4:48","11:45","2:57","5:24","6:33"],["4:49","11:45","2:57","5:24","6:34"],["4:49","11:46","2:58","5:25","6:34"],["4:50","11:46","2:58","5:25","6:35"],["4:50","11:47","2:59","5:26","6:35"],["4:51","11:47","2:59","5:26","6:36"],["4:51","11:48","3:00","5:27","6:36"],["4:52","11:48","3:00","5:27","6:37"],["4:52","11:49","3:01","5:28","6:37"],["4:52","11:49","3:01","5:28","6:38"],["4:53","11:50","3:02","5:29","6:38"],["4:53","11:50","3:02","5:30","6:39"]]
-};
-// ===== تعديل التاريخ الهجري عند رؤية الهلال =====
-// 0 = طبيعي
-// 1 = تقديم يوم
-// -1 = تأخير يوم
-let HIJRI_OFFSET = 0;
-let currentMonth=new Date().getMonth()+1;
-let displayedMonth=currentMonth;
-let autoMode=true;
-function buildAreas(){
-  const g=document.getElementById("areas-grid"); g.innerHTML="";
-  AREAS.forEach(a=>{
-    const b=document.createElement("button"); b.className="area-btn"+(a.id===currentAreaId?" active":""); b.innerHTML=`<div class="a-name">${a.short}</div><div class="a-diff">${getAreaDiffBadge(a)}</div>`;
-    b.onclick=()=>{ tempAreaId=a.id; saveMyArea(); };
-    g.appendChild(b);
-  });
-  const area=getArea();
-  document.getElementById("area-current-name").textContent=area.short;
-  document.getElementById("footer-note").textContent = getFooterNote();
-  document.title=`مواقيت الصلاة - ${area.short}`;
-}
-function showMonth(m){
-  displayedMonth=m;
-  const data=ALL[m];
-  const area=getArea();
-  document.getElementById("badge-num1").textContent=MONTH_NAMES[m-1];
-  document.getElementById("subtitle").textContent=area.short;
-  document.getElementById("table-month-name").textContent=MONTH_NAMES[m-1];
-  document.getElementById("table-area-name").textContent=area.short;
-  const next=m==12?1:m+1, prev=m==1?12:m-1;
-  document.getElementById("next-name").textContent=MONTH_NAMES[next-1];
-  document.getElementById("prev-name").textContent=MONTH_NAMES[prev-1];
-  const tbody=document.getElementById("table-all"); tbody.innerHTML="";
-  data.forEach((t,i)=>{
-    const st=shiftRow(t, area.diff);
-    const sunrise=getSunriseForArea(m,i+1);
-    const tr=document.createElement("tr"); tr.setAttribute("data-day",i+1);
-    tr.innerHTML=`<td class="day-col">${i+1}</td><td>${st[0]}</td><td class="sun-col">${sunrise}</td><td>${st[1]}</td><td>${st[2]}</td><td>${st[3]}</td><td>${st[4]}</td>`;
-    tbody.appendChild(tr);
-  });
-  document.querySelectorAll(".month-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.m)==m));
-  highlightToday();
-  document.getElementById("auto-status").textContent = autoMode ? "يعرض الشهر الحالي - وينتقل تلقائياً عند انتهاء الشهر" : `أنت تتصفح شهر ${MONTH_NAMES[m-1]} - سيعود تلقائياً للشهر الحالي عند انتهاء الشهر`;
-}
-function highlightToday(){
-  document.querySelectorAll("tbody tr").forEach(tr=>tr.classList.remove("today-row"));
-  const now=new Date();
-  if(now.getMonth()+1==displayedMonth){
-    const el=document.querySelector(`tbody tr[data-day="${now.getDate()}"]`);
-    if(el) el.classList.add("today-row");
-  }
-}
-function buildMonthsGrid(){
-  const g=document.getElementById("months-grid"); g.innerHTML="";
-  MONTH_NAMES.forEach((n,i)=>{
-    const b=document.createElement("button"); b.className="month-btn"; b.dataset.m=i+1; b.textContent=n;
-    b.onclick=()=>{autoMode=false; showMonth(i+1); showTableForMonth();};
-    g.appendChild(b);
-  });
-}
-function toEnglishDigits(s){return String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
-function parsePrayerTime(str,idx){
-  let [hh,mm]=str.split(":").map(Number);
-  if(idx>=2 && hh<12) hh+=12;
-  if(idx==1 && hh==12) hh=12;
-  return {h:hh,m:mm,raw:str};
-}
-function updateTodayPrayers(now){
-  const m=now.getMonth()+1, d=now.getDate();
-  const times=shiftRow(ALL[m][d-1], getArea().diff);
-  if(!times) return;
-  document.getElementById("today-prayers-date").textContent=`${d} ${MONTH_NAMES[m-1]} - ${getArea().short}`;
-  document.getElementById("tp-5").textContent=getSunriseForArea(m,d);
-  for(let i=0;i<5;i++){ document.getElementById("tp-"+i).textContent=times[i]; }
-  let nextIdx=-1;
-  for(let i=0;i<5;i++){
-    const p=parsePrayerTime(times[i],i);
-    const dt=new Date(now.getFullYear(),now.getMonth(),d,p.h,p.m,0);
-    if(dt>now){ nextIdx=i; break; }
-  }
-  if(nextIdx==-1) nextIdx=0;
-  document.querySelectorAll(".today-prayer").forEach(function(el){
-    const idx=Number(el.getAttribute("data-idx"));
-    const isNext = idx===nextIdx;
-    el.classList.toggle("next",isNext);
-    document.getElementById("tp-tag-"+idx).textContent = isNext ? "⭐ القادمة" : "";
-  });
-}
-function updateNextPrayer(now){
-  const m=now.getMonth()+1, d=now.getDate();
-  const todayTimes=shiftRow(ALL[m][d-1], getArea().diff);
-  let nextIdx=-1, nextDate=null, nextStr="";
-  for(let i=0;i<5;i++){
-    const p=parsePrayerTime(todayTimes[i],i);
-    const dt=new Date(now.getFullYear(),now.getMonth(),d,p.h,p.m,0);
-    if(dt>now){nextIdx=i; nextDate=dt; nextStr=todayTimes[i]; break;}
-  }
-  if(nextIdx==-1){
-    const tm=new Date(now.getFullYear(),now.getMonth(),d+1);
-    const nm=tm.getMonth()+1, nd=tm.getDate();
-    const fajr=shiftRow(ALL[nm][nd-1], getArea().diff)[0];
-    const p=parsePrayerTime(fajr,0);
-    nextDate=new Date(tm.getFullYear(),tm.getMonth(),nd,p.h,p.m,0);
-    nextIdx=0; nextStr=fajr;
-  }
-  const diff=Math.max(0,Math.floor((nextDate-now)/1000));
-  const hh=String(Math.floor(diff/3600)).padStart(2,"0"), mm=String(Math.floor((diff%3600)/60)).padStart(2,"0"), ss=String(diff%60).padStart(2,"0");
-  document.getElementById("next-name-label").textContent=PRAYER_NAMES[nextIdx];
-  document.getElementById("next-count").textContent=`${hh}:${mm}:${ss}`;
-  document.getElementById("next-time").textContent=`الساعة ${nextStr}`;
-}
-function updateClock(){
-  const now=new Date();
-  let h=now.getHours(); const mi=String(now.getMinutes()).padStart(2,"0"), se=String(now.getSeconds()).padStart(2,"0"), ap=h>=12?"م":"ص"; h=h%12||12;
-  document.getElementById("live-clock").innerHTML=`<span dir="ltr">${String(h).padStart(2,"0")}:${mi}:${se}</span> <span>${ap}</span>`;
-  document.getElementById("day-name").textContent=new Intl.DateTimeFormat("ar-YE",{weekday:"long"}).format(now);
-  let hijriDate = new Date(now.getTime() + HIJRI_OFFSET * 24 * 60 * 60 * 1000);
-  const hp=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(hijriDate);
-  const hd=toEnglishDigits(hp.find(p=>p.type==="day")?.value||""), hm=hp.find(p=>p.type==="month")?.value||"", hy=toEnglishDigits(hp.find(p=>p.type==="year")?.value||"");
-  document.getElementById("hijri-date").textContent=`${hd} / ${hm} ${hy} هـ`;
-  document.getElementById("badge-hijri-num").textContent = hm;
-  document.getElementById("badge-hijri-day").textContent = hd;
-  document.getElementById("badge-hijri-year").textContent = hy;
-  document.getElementById("badge-greg-day").textContent = now.getDate();
-  document.getElementById("badge-greg-year").textContent = now.getFullYear();
-  document.getElementById("gregorian-date").textContent=`${String(now.getDate()).padStart(2,"0")} / ${String(now.getMonth()+1).padStart(2,"0")} / ${now.getFullYear()} م`;
-  updateNextPrayer(now);
-  updateTodayPrayers(now);
-  const realMonth=now.getMonth()+1;
-  if(realMonth!==currentMonth){
-    currentMonth=realMonth;
-    autoMode=true;
-    showMonth(realMonth);
-  } else {
-    highlightToday();
-  }
-}
-document.getElementById("btn-next").onclick=()=>{autoMode=false; showMonth(displayedMonth==12?1:displayedMonth+1); showTableForMonth();};
-document.getElementById("btn-prev").onclick=()=>{autoMode=false; showMonth(displayedMonth==1?12:displayedMonth-1); showTableForMonth();};
-document.getElementById("btn-today").onclick=()=>{autoMode=true; currentMonth=new Date().getMonth()+1; showMonth(currentMonth);};
-buildAreas(); buildMonthsGrid(); showMonth(currentMonth); updateClock(); setInterval(updateClock,1000); checkFirstTime();
+    const MONTH_NAMES=["يناير","فبراير","مارس","ابريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const PRAYER_NAMES=["الفجر","الظهر","العصر","المغرب","العشاء"];
+    const BASE_AREAS=[
+      {id:"muhammadiyin",name:"وادي المحمديين",short:"وادي المحمديين",diff:0},
+      {id:"mukalla",name:"مدينة المكلا",short:"المكلا",diff:-2},
+      {id:"rayda",name:"قصيعر قصيعر",short:"قصيعر",diff:-7},
+      {id:"hami",name:"الحامي",short:"الحامي",diff:-5},
+      {id:"dais",name:"الديس الشرقية",short:"الديس",diff:-5},
+      {id:"shihr",name:"الشحر",short:"الشحر",diff:-4},
+      {id:"shuhair",name:"شحير",short:"شحير",diff:-3},
+      {id:"ghail",name:"غيل باوزير",short:"غيل باوزير",diff:-3},
+      {id:"brom",name:"بروم",short:"بروم",diff:-1},
+      {id:"maifa",name:"ميفع",short:"ميفع",diff:0},
+      {id:"sadara",name:"الصدارة حجر",short:"الصدارة",diff:2},
+    ];
+    const CUSTOM_AREAS_KEY="prayer_custom_areas_v1";
+    let editingCustomAreaId=null, pendingDeleteAreaId=null;
+    function loadCustomAreas(){try{const raw=localStorage.getItem(CUSTOM_AREAS_KEY);const parsed=JSON.parse(raw||"[]");if(!Array.isArray(parsed))return[];return parsed.filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string").map(x=>({id:x.id,name:x.name.trim(),short:(x.short||x.name).trim(),diff:Number.isFinite(Number(x.diffVsMukalla))?Number(x.diffVsMukalla):0,isCustom:true}));}catch(e){return[];}}
+    function saveCustomAreasList(list){localStorage.setItem(CUSTOM_AREAS_KEY,JSON.stringify(list.map(a=>({id:a.id,name:a.name,short:a.short,diffVsMukalla:a.diff}))));}
+    function getAllAreas(){const base=BASE_AREAS.map(a=>({...a,isCustom:false}));const custom=loadCustomAreas().map(a=>({id:a.id,name:a.name,short:a.short,diff:a.diff+(-2),diffVsMukalla:a.diff,isCustom:true}));return[...base,...custom];}
+    const SUNRISE_MUKALLA={
+  1:["6:07","6:08","6:08","6:08","6:09","6:09","6:09","6:10","6:10","6:10","6:10","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:11","6:12","6:12","6:12","6:12","6:11","6:11","6:11","6:11","6:11","6:11","6:11"],
+  2:["6:11","6:10","6:10","6:10","6:10","6:10","6:09","6:09","6:09","6:08","6:08","6:08","6:07","6:07","6:06","6:06","6:06","6:05","6:05","6:04","6:04","6:03","6:03","6:02","6:02","6:01","6:00","6:00"],
+  3:["5:59","5:59","5:58","5:57","5:57","5:56","5:56","5:55","5:54","5:54","5:53","5:52","5:52","5:51","5:50","5:50","5:49","5:48","5:47","5:47","5:46","5:45","5:45","5:44","5:43","5:42","5:42","5:41","5:40","5:40","5:39"],
+  4:["5:38","5:38","5:37","5:36","5:35","5:35","5:34","5:33","5:33","5:32","5:31","5:31","5:30","5:29","5:29","5:28","5:28","5:27","5:26","5:26","5:25","5:25","5:24","5:24","5:23","5:22","5:22","5:21","5:21","5:20"],
+  5:["5:20","5:20","5:19","5:19","5:18","5:18","5:17","5:17","5:17","5:16","5:16","5:16","5:15","5:15","5:15","5:15","5:14","5:14","5:14","5:14","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:12","5:12","5:12"],
+  6:["5:12","5:12","5:12","5:12","5:12","5:12","5:12","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:13","5:14","5:14","5:14","5:14","5:14","5:15","5:15","5:15","5:15","5:15","5:16","5:16","5:16","5:16","5:17"],
+  7:["5:17","5:17","5:18","5:18","5:18","5:18","5:19","5:19","5:19","5:20","5:20","5:20","5:21","5:21","5:21","5:21","5:22","5:22","5:22","5:23","5:23","5:23","5:23","5:24","5:24","5:24","5:25","5:25","5:25","5:25","5:26"],
+  8:["5:26","5:26","5:26","5:26","5:27","5:27","5:27","5:27","5:28","5:28","5:28","5:28","5:28","5:28","5:29","5:29","5:29","5:29","5:29","5:29","5:29","5:29","5:30","5:30","5:30","5:30","5:30","5:30","5:30","5:30","5:30"],
+  9:["5:30","5:30","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:31","5:32","5:32","5:32","5:32","5:32","5:32","5:32","5:32"],
+  10:["5:32","5:32","5:32","5:32","5:32","5:33","5:33","5:33","5:33","5:33","5:33","5:33","5:33","5:34","5:34","5:34","5:34","5:34","5:34","5:35","5:35","5:35","5:35","5:36","5:36","5:36","5:36","5:37","5:37","5:37","5:37"],
+  11:["5:38","5:38","5:38","5:39","5:39","5:39","5:40","5:40","5:41","5:41","5:41","5:42","5:42","5:43","5:43","5:44","5:44","5:45","5:45","5:46","5:46","5:47","5:47","5:48","5:48","5:49","5:49","5:50","5:50","5:51"],
+  12:["5:51","5:52","5:53","5:53","5:54","5:54","5:55","5:55","5:56","5:56","5:57","5:58","5:58","5:59","5:59","6:00","6:00","6:01","6:01","6:02","6:02","6:03","6:03","6:04","6:04","6:05","6:05","6:06","6:06","6:06","6:07"]
+  };
+    function getSunriseForArea(m,d){const base=SUNRISE_MUKALLA[m][d-1];if(!base)return"--:--";const diffVsMukalla=getArea().diff-(-2);let[h,mi]=base.split(":").map(Number);let total=((h*60+mi+diffVsMukalla)%1440+1440)%1440;return Math.floor(total/60)+":"+String(total%60).padStart(2,"0");}
+    let currentAreaId=localStorage.getItem("prayer_area")||"muhammadiyin", tempAreaId=currentAreaId, isChanging=false, tableVisible=false, ramadanVisible=false, lastRamadanKey="";
+    function getArea(){const all=getAllAreas();return all.find(a=>a.id===currentAreaId)||all[0];}
+    function showMain(){document.getElementById("main-container").classList.remove("hidden-main");}
+    function hideMain(){document.getElementById("main-container").classList.add("hidden-main");}
+    function getFooterNote(){const a=getArea(),d=a.diff-(-2);if(a.id==="mukalla")return"التوقيت هو - مدينة المكلا";if(d===0)return"التوقيت هو - نفس توقيت مدينة المكلا";if(d>0)return`تم تسجيل فارق التوقيت عن مدينة المكلا بزيادة ${d} ${d===2?"دقيقتين":d===1?"دقيقة":"دقائق"}`;const v=Math.abs(d);return`تم تسجيل فارق التوقيت عن مدينة المكلا بنقص ${v} ${v===2?"دقيقتين":v===1?"دقيقة":"دقائق"}`;}
+    let toastTimer=null;
+    function getAreaDiffBadge(a){const d=a.diff-(-2);if(a.id==="mukalla")return"التوقيت الرسمي";if(d===0)return"نفس المكلا";return d>0?`+${d} د عن المكلا`:`${d} د عن المكلا`;}
+    function getFooterNoteFor(a){const d=a.diff-(-2);if(a.id==="mukalla")return"التوقيت هو - مدينة المكلا (المرجع الأساسي للساحل)";if(d===0)return"التوقيت هو - نفس توقيت مدينة المكلا (فارق 0 دقيقة)";if(d>0)return`فارق التوقيت عن مدينة المكلا: بزيادة ${d} دقائق (+${d})`;return`فارق التوقيت عن مدينة المكلا: بنقص ${Math.abs(d)} دقائق (${d})`;}
+    function showAreaToast(title,desc){const toast=document.getElementById("area-toast");document.getElementById("toast-title").textContent=title;document.getElementById("toast-desc").textContent=desc;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),4800);}
+    function hideAreaToast(){document.getElementById("area-toast").classList.remove("show");}
+    function formatDiffText(diff){const n=Number(diff)||0;if(n===0)return"نفس توقيت المكلا (0 دقيقة)";if(n>0)return`زيادة ${n} دقيقة عن المكلا (+${n})`;return`نقص ${Math.abs(n)} دقيقة عن المكلا (${n})`;}
+    function updateCustomDiffPreview(){const inp=document.getElementById("custom-area-diff");let v=parseInt(inp.value,10);if(!Number.isFinite(v))v=0;document.getElementById("custom-diff-preview").textContent=formatDiffText(v);}
+    function stepCustomDiff(delta){const inp=document.getElementById("custom-area-diff");let v=parseInt(inp.value,10);if(!Number.isFinite(v))v=0;inp.value=String(Math.max(-180,Math.min(180,v+delta)));updateCustomDiffPreview();}
+    function openCustomAreaModal(editId){editingCustomAreaId=editId||null;const nameInp=document.getElementById("custom-area-name"),diffInp=document.getElementById("custom-area-diff"),titleEl=document.getElementById("custom-modal-title");if(editingCustomAreaId){const item=loadCustomAreas().find(x=>x.id===editingCustomAreaId);if(item){titleEl.textContent="✎ تعديل منطقة مخصصة";nameInp.value=item.name;diffInp.value=String(item.diff);}}else{titleEl.textContent="➕ إضافة منطقة جديدة";nameInp.value="";diffInp.value="0";}updateCustomDiffPreview();document.getElementById("custom-area-modal").classList.add("show");setTimeout(()=>nameInp.focus(),50);}
+    function closeCustomAreaModal(){editingCustomAreaId=null;document.getElementById("custom-area-modal").classList.remove("show");}
+    function saveCustomArea(){const name=document.getElementById("custom-area-name").value.trim();let diff=parseInt(document.getElementById("custom-area-diff").value,10);if(!name){showAreaToast("⚠️ تنبيه","يرجى إدخال اسم المنطقة أولاً");return;}if(!Number.isFinite(diff))diff=0;diff=Math.max(-180,Math.min(180,diff));const list=loadCustomAreas();let targetId;if(editingCustomAreaId){const idx=list.findIndex(x=>x.id===editingCustomAreaId);if(idx!==-1){list[idx]={id:editingCustomAreaId,name,short:name,diff};targetId=editingCustomAreaId;}}else{targetId="custom_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);list.push({id:targetId,name,short:name,diff});}saveCustomAreasList(list);closeCustomAreaModal();currentAreaId=targetId;tempAreaId=targetId;localStorage.setItem("prayer_area",currentAreaId);localStorage.setItem("prayer_area_chosen","1");document.getElementById("welcome-overlay").classList.remove("show");showMain();buildAreas();buildWelcome();showMonth(displayedMonth);lastRamadanKey="";updateClock();const a=getArea();showAreaToast(`✅ تم حفظ المنطقة: ${a.short}`,getFooterNoteFor(a));}
+    function openDeleteConfirmModal(id){const item=loadCustomAreas().find(x=>x.id===id);if(!item)return;pendingDeleteAreaId=id;document.getElementById("delete-confirm-text").textContent=`هل تريد حذف المنطقة "${item.name}" من جهازك؟`;document.getElementById("delete-confirm-modal").classList.add("show");}
+    function closeDeleteConfirmModal(){pendingDeleteAreaId=null;document.getElementById("delete-confirm-modal").classList.remove("show");}
+    document.getElementById("confirm-delete-btn").onclick=function(){const id=pendingDeleteAreaId;closeDeleteConfirmModal();if(!id)return;const list=loadCustomAreas(),target=list.find(x=>x.id===id);if(!target)return;saveCustomAreasList(list.filter(x=>x.id!==id));if(currentAreaId===id){currentAreaId=BASE_AREAS[0].id;tempAreaId=currentAreaId;localStorage.setItem("prayer_area",currentAreaId);}buildAreas();buildWelcome();showMonth(displayedMonth);lastRamadanKey="";updateClock();showAreaToast("🗑️ تم حذف المنطقة",`تم حذف "${target.name}" من جهازك`);};
+    function deleteCustomArea(id,ev){if(ev){ev.preventDefault();ev.stopPropagation();}openDeleteConfirmModal(id);}
+    function buildWelcome(){const g=document.getElementById("welcome-grid");g.innerHTML="";getAllAreas().forEach(a=>{const d=document.createElement("div");d.className="welcome-area"+(a.id===tempAreaId?" selected":"");d.innerHTML=`<div class="w-name">${a.short}</div><div class="w-diff">${getAreaDiffBadge(a)}</div>`;d.onclick=()=>{tempAreaId=a.id;document.querySelectorAll(".welcome-area").forEach(x=>x.classList.remove("selected"));d.classList.add("selected");document.getElementById("welcome-save").disabled=false;};g.appendChild(d);});document.getElementById("welcome-save").disabled=!tempAreaId;document.getElementById("welcome-save").textContent=isChanging?"💾 حفظ التغيير":"💾 حفظ منطقتي";}
+    function openWelcome(changing){isChanging=!!changing;tempAreaId=currentAreaId;buildWelcome();document.getElementById("welcome-overlay").classList.add("show");window.scrollTo(0,0);}
+    function saveMyArea(){if(!tempAreaId){showAreaToast("⚠️ تنبيه","اختر منطقتك أولاً");return;}currentAreaId=tempAreaId;localStorage.setItem("prayer_area",currentAreaId);localStorage.setItem("prayer_area_chosen","1");document.getElementById("welcome-overlay").classList.remove("show");showMain();buildAreas();showMonth(displayedMonth);lastRamadanKey="";updateClock();const a=getArea();showAreaToast(`✅ تم تفعيل مواقيت: ${a.short}`,getFooterNoteFor(a));}
+    function checkFirstTime(){const chosen=localStorage.getItem("prayer_area_chosen");if(!chosen){hideMain();tempAreaId=null;isChanging=false;buildWelcome();document.getElementById("welcome-overlay").classList.add("show");}else{showMain();}}
+    function toggleTable(){tableVisible=!tableVisible;const w=document.getElementById("tables-wrapper"),btn=document.getElementById("toggle-table-btn");if(tableVisible){w.classList.add("show");btn.textContent="❌ اخفاء الجدول - عرض مواقيت اليوم فقط";w.scrollIntoView({behavior:"smooth",block:"start"});}else{w.classList.remove("show");btn.textContent="📅 عرض جدول الشهر - اضغط هنا";}}
+    function showTableForMonth(){if(!tableVisible){tableVisible=true;document.getElementById("tables-wrapper").classList.add("show");document.getElementById("toggle-table-btn").textContent="❌ اخفاء الجدول - عرض مواقيت اليوم فقط";}document.getElementById("tables-wrapper").scrollIntoView({behavior:"smooth",block:"start"});}
+    function shiftTime(timeStr,idx,diff){if(!diff)return timeStr;let[h,m]=timeStr.split(":").map(Number),h24=(idx===0||idx===1)?h:h+12,total=((h24*60+m+diff)%1440+1440)%1440,nh=Math.floor(total/60),nm=total%60,displayH=(idx===0||idx===1)?(nh||12):(nh>12?nh-12:(nh||12));return displayH+":"+String(nm).padStart(2,"0");}
+    function shiftRow(row,diff){return row.map((t,i)=>shiftTime(t,i,diff));}
+    const ALL={
+  1:[["4:54","11:51","3:03","5:30","6:39"],["4:54","11:51","3:04","5:31","6:40"],["4:55","11:52","3:04","5:31","6:40"],["4:55","11:52","3:05","5:32","6:41"],["4:55","11:53","3:05","5:33","6:41"],["4:56","11:53","3:06","5:33","6:42"],["4:56","11:54","3:06","5:34","6:43"],["4:57","11:54","3:07","5:34","6:43"],["4:57","11:54","3:07","5:35","6:44"],["4:57","11:55","3:08","5:36","6:44"],["4:57","11:55","3:09","5:36","6:45"],["4:58","11:56","3:09","5:37","6:45"],["4:58","11:56","3:10","5:37","6:46"],["4:58","11:56","3:10","5:38","6:46"],["4:59","11:57","3:11","5:38","6:47"],["4:59","11:57","3:11","5:39","6:47"],["4:59","11:57","3:12","5:40","6:47"],["4:59","11:58","3:12","5:40","6:48"],["4:59","11:58","3:12","5:41","6:48"],["4:59","11:58","3:13","5:41","6:49"],["5:00","11:59","3:13","5:42","6:49"],["5:00","11:59","3:14","5:42","6:50"],["5:00","11:59","3:14","5:43","6:50"],["5:00","11:59","3:15","5:43","6:51"],["5:00","12:00","3:15","5:44","6:51"],["5:00","12:00","3:15","5:44","6:51"],["5:00","12:00","3:16","5:45","6:52"],["5:00","12:00","3:16","5:45","6:52"],["5:00","12:00","3:16","5:46","6:53"],["5:00","12:01","3:17","5:46","6:53"],["5:00","12:01","3:17","5:47","6:53"]],
+  2:[["5:00","12:01","3:17","5:47","6:54"],["5:00","12:01","3:18","5:48","6:54"],["5:00","12:01","3:18","5:48","6:54"],["5:00","12:01","3:18","5:48","6:55"],["4:59","12:01","3:18","5:49","6:55"],["4:59","12:01","3:19","5:49","6:55"],["4:59","12:01","3:19","5:50","6:56"],["4:59","12:01","3:19","5:50","6:56"],["4:59","12:01","3:19","5:50","6:56"],["4:58","12:01","3:19","5:51","6:56"],["4:58","12:01","3:19","5:51","6:57"],["4:58","12:01","3:20","5:51","6:57"],["4:58","12:01","3:20","5:52","6:57"],["4:57","12:01","3:20","5:52","6:57"],["4:57","12:01","3:20","5:52","6:58"],["4:57","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:53","6:58"],["4:56","12:01","3:20","5:54","6:59"],["4:55","12:01","3:20","5:54","6:59"],["4:55","12:01","3:20","5:54","6:59"],["4:54","12:01","3:20","5:54","6:59"],["4:54","12:01","3:20","5:55","6:59"],["4:53","12:00","3:20","5:55","7:00"],["4:53","12:00","3:20","5:55","7:00"],["4:52","12:00","3:19","5:55","7:00"],["4:52","12:00","3:19","5:56","7:00"],["4:51","12:00","3:19","5:56","7:00"]],
+  3:[["4:51","12:00","3:19","5:56","7:00"],["4:50","11:59","3:19","5:56","7:01"],["4:50","11:59","3:19","5:56","7:01"],["4:49","11:59","3:18","5:57","7:01"],["4:48","11:59","3:18","5:57","7:01"],["4:48","11:58","3:18","5:57","7:01"],["4:47","11:58","3:18","5:57","7:01"],["4:47","11:58","3:17","5:57","7:01"],["4:46","11:58","3:17","5:57","7:02"],["4:45","11:57","3:17","5:58","7:02"],["4:45","11:57","3:16","5:58","7:02"],["4:44","11:57","3:16","5:58","7:02"],["4:43","11:57","3:16","5:58","7:02"],["4:43","11:56","3:15","5:58","7:02"],["4:42","11:56","3:15","5:58","7:02"],["4:41","11:56","3:15","5:58","7:02"],["4:41","11:56","3:14","5:58","7:03"],["4:40","11:55","3:14","5:59","7:03"],["4:39","11:55","3:13","5:59","7:03"],["4:39","11:55","3:13","5:59","7:03"],["4:38","11:54","3:12","5:59","7:03"],["4:37","11:54","3:12","5:59","7:03"],["4:36","11:54","3:12","5:59","7:03"],["4:36","11:53","3:11","5:59","7:04"],["4:35","11:53","3:11","5:59","7:04"],["4:34","11:53","3:10","5:59","7:04"],["4:33","11:53","3:09","6:00","7:04"],["4:33","11:52","3:09","6:00","7:04"],["4:32","11:52","3:08","6:00","7:04"],["4:31","11:52","3:08","6:00","7:04"],["4:30","11:51","3:07","6:00","7:05"]],
+  4:[["4:29","11:51","3:07","6:00","7:05"],["4:29","11:51","3:06","6:00","7:05"],["4:28","11:50","3:06","6:00","7:05"],["4:27","11:50","3:05","6:00","7:05"],["4:26","11:50","3:04","6:01","7:05"],["4:26","11:50","3:04","6:01","7:06"],["4:25","11:49","3:03","6:01","7:06"],["4:24","11:49","3:02","6:01","7:06"],["4:23","11:49","3:02","6:01","7:06"],["4:23","11:49","3:01","6:01","7:06"],["4:22","11:48","3:01","6:01","7:07"],["4:21","11:48","3:00","6:01","7:07"],["4:20","11:48","2:59","6:02","7:07"],["4:20","11:47","2:59","6:02","7:07"],["4:19","11:47","2:58","6:02","7:08"],["4:18","11:47","2:57","6:02","7:08"],["4:17","11:47","2:57","6:02","7:08"],["4:17","11:47","2:56","6:02","7:08"],["4:16","11:46","2:55","6:02","7:09"],["4:15","11:46","2:55","6:03","7:09"],["4:15","11:46","2:54","6:03","7:09"],["4:14","11:46","2:53","6:03","7:10"],["4:13","11:46","2:53","6:03","7:10"],["4:12","11:45","2:52","6:03","7:10"],["4:12","11:45","2:51","6:03","7:10"],["4:11","11:45","2:51","6:04","7:11"],["4:10","11:45","2:50","6:04","7:11"],["4:10","11:45","2:49","6:04","7:11"],["4:09","11:45","2:49","6:04","7:12"],["4:09","11:44","2:50","6:05","7:12"]],
+  5:[["4:08","11:44","2:50","6:05","7:12"],["4:07","11:44","2:51","6:05","7:13"],["4:07","11:44","2:51","6:05","7:13"],["4:06","11:44","2:52","6:05","7:14"],["4:06","11:44","2:53","6:06","7:14"],["4:05","11:44","2:53","6:06","7:14"],["4:05","11:44","2:54","6:06","7:15"],["4:04","11:44","2:54","6:06","7:15"],["4:03","11:44","2:55","6:07","7:16"],["4:03","11:44","2:55","6:07","7:16"],["4:03","11:44","2:56","6:07","7:16"],["4:02","11:44","2:57","6:08","7:17"],["4:02","11:44","2:57","6:08","7:17"],["4:01","11:44","2:58","6:08","7:18"],["4:01","11:44","2:58","6:08","7:18"],["4:00","11:44","2:59","6:09","7:18"],["4:00","11:44","2:59","6:09","7:19"],["4:00","11:44","3:00","6:09","7:19"],["3:59","11:44","3:00","6:10","7:20"],["3:59","11:44","3:01","6:10","7:20"],["3:59","11:44","3:01","6:10","7:21"],["3:58","11:44","3:02","6:11","7:21"],["3:58","11:44","3:02","6:11","7:21"],["3:58","11:44","3:03","6:11","7:22"],["3:57","11:44","3:03","6:11","7:22"],["3:57","11:44","3:04","6:12","7:23"],["3:57","11:44","3:04","6:12","7:23"],["3:57","11:44","3:04","6:12","7:24"],["3:57","11:45","3:05","6:13","7:24"],["3:56","11:45","3:05","6:13","7:24"],["3:56","11:45","3:06","6:13","7:25"]],
+  6:[["3:56","11:45","3:06","6:14","7:25"],["3:56","11:45","3:07","6:14","7:26"],["3:56","11:45","3:07","6:14","7:26"],["3:56","11:45","3:07","6:15","7:26"],["3:56","11:46","3:08","6:15","7:27"],["3:56","11:46","3:08","6:15","7:27"],["3:56","11:46","3:08","6:16","7:28"],["3:56","11:46","3:09","6:16","7:28"],["3:56","11:46","3:09","6:16","7:28"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:10","6:17","7:29"],["3:56","11:47","3:11","6:17","7:30"],["3:56","11:47","3:11","6:18","7:30"],["3:56","11:48","3:11","6:18","7:30"],["3:56","11:48","3:11","6:18","7:31"],["3:57","11:48","3:12","6:18","7:31"],["3:57","11:48","3:12","6:19","7:31"],["3:57","11:49","3:12","6:19","7:31"],["3:57","11:49","3:12","6:19","7:32"],["3:57","11:49","3:13","6:19","7:32"],["3:57","11:49","3:13","6:20","7:32"],["3:58","11:49","3:13","6:20","7:32"],["3:58","11:50","3:13","6:20","7:32"],["3:58","11:50","3:13","6:20","7:33"],["3:59","11:50","3:14","6:20","7:33"],["3:59","11:50","3:14","6:20","7:33"],["3:59","11:50","3:14","6:21","7:33"],["3:59","11:51","3:14","6:21","7:33"],["4:00","11:51","3:14","6:21","7:33"]],
+  7:[["4:00","11:51","3:14","6:21","7:33"],["4:00","11:51","3:14","6:21","7:33"],["4:01","11:51","3:14","6:21","7:33"],["4:01","11:52","3:14","6:21","7:33"],["4:01","11:52","3:14","6:21","7:33"],["4:02","11:52","3:14","6:21","7:33"],["4:02","11:52","3:14","6:21","7:33"],["4:03","11:52","3:14","6:21","7:33"],["4:03","11:52","3:14","6:21","7:33"],["4:03","11:53","3:14","6:21","7:33"],["4:04","11:53","3:14","6:21","7:33"],["4:04","11:53","3:14","6:21","7:33"],["4:05","11:53","3:13","6:21","7:32"],["4:05","11:53","3:13","6:21","7:32"],["4:05","11:53","3:13","6:21","7:32"],["4:06","11:53","3:13","6:21","7:32"],["4:06","11:53","3:13","6:21","7:32"],["4:07","11:53","3:12","6:21","7:31"],["4:07","11:53","3:12","6:20","7:31"],["4:07","11:54","3:12","6:20","7:31"],["4:08","11:54","3:11","6:20","7:30"],["4:08","11:54","3:11","6:20","7:30"],["4:09","11:54","3:11","6:20","7:30"],["4:09","11:54","3:10","6:19","7:29"],["4:09","11:54","3:10","6:19","7:29"],["4:10","11:54","3:09","6:19","7:29"],["4:10","11:54","3:09","6:19","7:28"],["4:11","11:54","3:08","6:18","7:28"],["4:11","11:54","3:08","6:18","7:27"],["4:11","11:54","3:07","6:18","7:27"],["4:12","11:54","3:07","6:17","7:26"]],
+  8:[["4:12","11:53","3:06","6:17","7:26"],["4:13","11:53","3:05","6:17","7:25"],["4:13","11:53","3:05","6:16","7:25"],["4:13","11:53","3:04","6:16","7:24"],["4:14","11:53","3:03","6:15","7:24"],["4:14","11:53","3:03","6:15","7:23"],["4:14","11:53","3:02","6:15","7:23"],["4:15","11:53","3:01","6:14","7:22"],["4:15","11:53","3:00","6:14","7:22"],["4:15","11:53","2:59","6:13","7:21"],["4:16","11:52","2:58","6:13","7:20"],["4:16","11:52","2:57","6:12","7:20"],["4:16","11:52","2:57","6:12","7:19"],["4:17","11:52","2:57","6:11","7:18"],["4:17","11:52","2:57","6:11","7:18"],["4:17","11:51","2:57","6:10","7:17"],["4:17","11:51","2:57","6:09","7:16"],["4:18","11:51","2:58","6:09","7:16"],["4:18","11:51","2:58","6:08","7:15"],["4:18","11:51","2:58","6:08","7:14"],["4:19","11:50","2:58","6:07","7:13"],["4:19","11:50","2:59","6:06","7:13"],["4:19","11:50","2:59","6:06","7:12"],["4:19","11:50","2:59","6:05","7:11"],["4:19","11:49","2:59","6:05","7:10"],["4:20","11:49","2:59","6:04","7:10"],["4:20","11:49","2:59","6:03","7:09"],["4:20","11:48","2:59","6:03","7:08"],["4:20","11:48","2:59","6:02","7:07"],["4:20","11:48","3:00","6:01","7:07"],["4:21","11:47","3:00","6:00","7:06"]],
+  9:[["4:21","11:47","3:00","6:00","7:05"],["4:21","11:47","3:00","5:59","7:04"],["4:21","11:47","3:00","5:58","7:03"],["4:21","11:46","3:00","5:58","7:03"],["4:21","11:46","3:00","5:57","7:02"],["4:22","11:46","3:00","5:56","7:01"],["4:22","11:45","3:00","5:55","7:00"],["4:22","11:45","3:00","5:55","6:59"],["4:22","11:45","3:00","5:54","6:59"],["4:22","11:44","3:00","5:53","6:58"],["4:22","11:44","2:59","5:52","6:57"],["4:22","11:43","2:59","5:52","6:56"],["4:22","11:43","2:59","5:51","6:55"],["4:22","11:43","2:59","5:50","6:55"],["4:23","11:42","2:59","5:49","6:54"],["4:23","11:42","2:59","5:49","6:53"],["4:23","11:42","2:59","5:48","6:52"],["4:23","11:41","2:59","5:47","6:51"],["4:23","11:41","2:58","5:46","6:51"],["4:23","11:41","2:58","5:46","6:50"],["4:23","11:40","2:58","5:45","6:49"],["4:23","11:40","2:58","5:44","6:48"],["4:23","11:40","2:58","5:43","6:47"],["4:23","11:39","2:57","5:43","6:47"],["4:23","11:39","2:57","5:42","6:46"],["4:23","11:39","2:57","5:41","6:45"],["4:24","11:38","2:57","5:40","6:44"],["4:24","11:38","2:57","5:40","6:44"],["4:24","11:38","2:56","5:39","6:43"],["4:24","11:37","2:56","5:38","6:42"]],
+  10:[["4:24","11:37","2:56","5:37","6:42"],["4:24","11:37","2:56","5:37","6:41"],["4:24","11:36","2:55","5:36","6:40"],["4:24","11:36","2:55","5:35","6:39"],["4:24","11:36","2:55","5:35","6:39"],["4:24","11:35","2:55","5:34","6:38"],["4:24","11:35","2:54","5:33","6:37"],["4:24","11:35","2:54","5:33","6:37"],["4:24","11:34","2:54","5:32","6:36"],["4:25","11:34","2:54","5:31","6:36"],["4:25","11:34","2:53","5:31","6:35"],["4:25","11:34","2:53","5:30","6:34"],["4:25","11:33","2:53","5:29","6:34"],["4:25","11:33","2:52","5:29","6:33"],["4:25","11:33","2:52","5:28","6:33"],["4:25","11:33","2:52","5:27","6:32"],["4:25","11:33","2:52","5:27","6:32"],["4:25","11:32","2:51","5:26","6:31"],["4:26","11:32","2:51","5:26","6:30"],["4:26","11:32","2:51","5:25","6:30"],["4:26","11:32","2:51","5:25","6:30"],["4:26","11:32","2:50","5:24","6:29"],["4:26","11:32","2:50","5:24","6:29"],["4:26","11:31","2:50","5:23","6:28"],["4:26","11:31","2:50","5:23","6:28"],["4:27","11:31","2:50","5:22","6:27"],["4:27","11:31","2:49","5:22","6:27"],["4:27","11:31","2:49","5:21","6:27"],["4:27","11:31","2:49","5:21","6:26"],["4:27","11:31","2:49","5:20","6:26"],["4:28","11:31","2:49","5:20","6:26"]],
+  11:[["4:28","11:31","2:48","5:20","6:25"],["4:28","11:31","2:48","5:19","6:25"],["4:28","11:31","2:48","5:19","6:25"],["4:29","11:31","2:48","5:19","6:25"],["4:29","11:31","2:48","5:18","6:24"],["4:29","11:31","2:48","5:18","6:24"],["4:29","11:31","2:48","5:18","6:24"],["4:30","11:31","2:48","5:18","6:24"],["4:30","11:31","2:47","5:17","6:24"],["4:30","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:24"],["4:31","11:31","2:47","5:17","6:23"],["4:31","11:32","2:47","5:16","6:23"],["4:32","11:32","2:47","5:16","6:23"],["4:32","11:32","2:47","5:16","6:23"],["4:33","11:32","2:47","5:16","6:23"],["4:33","11:32","2:47","5:16","6:23"],["4:33","11:33","2:47","5:16","6:23"],["4:34","11:33","2:48","5:16","6:24"],["4:34","11:33","2:48","5:16","6:24"],["4:35","11:33","2:48","5:16","6:24"],["4:35","11:34","2:48","5:16","6:24"],["4:35","11:34","2:48","5:16","6:24"],["4:36","11:34","2:48","5:16","6:24"],["4:36","11:34","2:48","5:16","6:24"],["4:37","11:35","2:49","5:16","6:25"],["4:37","11:35","2:49","5:16","6:25"],["4:38","11:36","2:49","5:17","6:25"],["4:38","11:36","2:49","5:17","6:25"]],
+  12:[["4:39","11:36","2:49","5:17","6:26"],["4:39","11:37","2:50","5:17","6:26"],["4:39","11:37","2:50","5:17","6:26"],["4:40","11:37","2:50","5:18","6:26"],["4:40","11:38","2:51","5:18","6:27"],["4:41","11:38","2:51","5:18","6:27"],["4:41","11:39","2:51","5:19","6:27"],["4:42","11:39","2:52","5:19","6:28"],["4:42","11:40","2:52","5:19","6:28"],["4:43","11:40","2:52","5:20","6:29"],["4:44","11:40","2:53","5:20","6:29"],["4:44","11:41","2:53","5:20","6:29"],["4:45","11:41","2:54","5:21","6:30"],["4:45","11:42","2:54","5:21","6:30"],["4:46","11:42","2:54","5:21","6:31"],["4:46","11:43","2:55","5:22","6:31"],["4:47","11:43","2:55","5:22","6:32"],["4:47","11:44","2:56","5:23","6:32"],["4:48","11:44","2:56","5:23","6:33"],["4:48","11:45","2:57","5:24","6:33"],["4:49","11:45","2:57","5:24","6:34"],["4:49","11:46","2:58","5:25","6:34"],["4:50","11:46","2:58","5:25","6:35"],["4:50","11:47","2:59","5:26","6:35"],["4:51","11:47","2:59","5:26","6:36"],["4:51","11:48","3:00","5:27","6:36"],["4:52","11:48","3:00","5:27","6:37"],["4:52","11:49","3:01","5:28","6:37"],["4:52","11:49","3:01","5:28","6:38"],["4:53","11:50","3:02","5:29","6:38"],["4:53","11:50","3:02","5:30","6:39"]]
+  };
+    let HIJRI_OFFSET=0, currentMonth=new Date().getMonth()+1, displayedMonth=currentMonth, autoMode=true;
+    function buildAreas(){const g=document.getElementById("areas-grid");g.innerHTML="";getAllAreas().forEach(a=>{const card=document.createElement("div");card.className="area-card"+(a.id===currentAreaId?" active":"")+(a.isCustom?" custom-area":"");const selectBtn=document.createElement("button");selectBtn.type="button";selectBtn.className="area-select-btn";selectBtn.innerHTML=`<div class="a-name">${a.short}</div><div class="a-diff">${getAreaDiffBadge(a)}</div>`;selectBtn.onclick=()=>{tempAreaId=a.id;saveMyArea();};card.appendChild(selectBtn);if(a.isCustom){const actions=document.createElement("div");actions.className="custom-actions";const editBtn=document.createElement("button");editBtn.type="button";editBtn.className="custom-act-btn";editBtn.title="تعديل";editBtn.textContent="✎";editBtn.onclick=(e)=>{e.preventDefault();e.stopPropagation();openCustomAreaModal(a.id);};const delBtn=document.createElement("button");delBtn.type="button";delBtn.className="custom-act-btn del";delBtn.title="حذف";delBtn.textContent="✕";delBtn.onclick=(e)=>deleteCustomArea(a.id,e);actions.appendChild(editBtn);actions.appendChild(delBtn);card.appendChild(actions);}g.appendChild(card);});const area=getArea();document.getElementById("area-current-name").textContent=area.short;document.getElementById("footer-note").textContent=getFooterNote();document.title=`مواقيت الصلاة - ${area.short}`;}
+    function showMonth(m){displayedMonth=m;const data=ALL[m],area=getArea();document.getElementById("badge-num1").textContent=MONTH_NAMES[m-1];document.getElementById("subtitle").textContent=area.short;document.getElementById("table-month-name").textContent=MONTH_NAMES[m-1];document.getElementById("table-area-name").textContent=area.short;const next=m==12?1:m+1,prev=m==1?12:m-1;document.getElementById("next-name").textContent=MONTH_NAMES[next-1];document.getElementById("prev-name").textContent=MONTH_NAMES[prev-1];const tbody=document.getElementById("table-all");tbody.innerHTML="";data.forEach((t,i)=>{const st=shiftRow(t,area.diff),sunrise=getSunriseForArea(m,i+1),tr=document.createElement("tr");tr.setAttribute("data-day",i+1);tr.innerHTML=`<td class="day-col">${i+1}</td><td>${st[0]}</td><td class="sun-col">${sunrise}</td><td>${st[1]}</td><td>${st[2]}</td><td>${st[3]}</td><td>${st[4]}</td>`;tbody.appendChild(tr);});document.querySelectorAll(".month-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.m)==m));highlightToday();document.getElementById("auto-status").textContent=autoMode?"يعرض الشهر الحالي - وينتقل تلقائياً عند انتهاء الشهر":`أنت تتصفح شهر ${MONTH_NAMES[m-1]} - سيعود تلقائياً للشهر الحالي عند انتهاء الشهر`;}
+    function highlightToday(){document.querySelectorAll("tbody tr").forEach(tr=>tr.classList.remove("today-row"));const now=new Date();if(now.getMonth()+1==displayedMonth){const el=document.querySelector(`tbody tr[data-day="${now.getDate()}"]`);if(el)el.classList.add("today-row");}}
+    function buildMonthsGrid(){const g=document.getElementById("months-grid");g.innerHTML="";MONTH_NAMES.forEach((n,i)=>{const b=document.createElement("button");b.className="month-btn";b.dataset.m=i+1;b.textContent=n;b.onclick=()=>{autoMode=false;showMonth(i+1);showTableForMonth();};g.appendChild(b);});}
+    function toEnglishDigits(s){return String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
+
+    function getHijriPartsForDate(d){const offsetDays=parseInt(localStorage.getItem('hijri_offset')||'0',10)||0;const adjusted=new Date(d.getFullYear(),d.getMonth(),d.getDate()+offsetDays,12,0,0);const hp=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(adjusted);const hd=parseInt(toEnglishDigits(hp.find(p=>p.type==="day")?.value||"1"),10);const hm=hp.find(p=>p.type==="month")?.value||"";const hy=parseInt(toEnglishDigits(hp.find(p=>p.type==="year")?.value||"1447"),10);const numMonth=parseInt(toEnglishDigits(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric"}).format(adjusted)),10);return{day:hd,monthName:hm,year:hy,monthNum:numMonth};}
+    function toggleRamadanImsakiya(){ramadanVisible=!ramadanVisible;const box=document.getElementById("ramadan-imsakiya-box"),btn=document.getElementById("ramadan-toggle-btn");if(ramadanVisible){box.classList.add("show");btn.textContent="❌ إخفاء إمساكية شهر رمضان";box.scrollIntoView({behavior:"smooth",block:"start"});}else{box.classList.remove("show");btn.textContent="🌙 إمساكية شهر رمضان المبارك - اضغط هنا";}}
+    function updateRamadanSection(now){const todayHijri=getHijriPartsForDate(now),area=getArea(),beforeView=document.getElementById("ramadan-before-view"),activeView=document.getElementById("ramadan-active-view"),box=document.getElementById("ramadan-imsakiya-box");const currentKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}-${area.id}-${localStorage.getItem('hijri_offset')||'0'}`;if(currentKey===lastRamadanKey)return;lastRamadanKey=currentKey;const isRamadan=(todayHijri.monthNum===9||todayHijri.monthName.includes("رمضان"));if(!isRamadan){let daysLeft=0;for(let i=1;i<=366;i++){const checkDate=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);const hp=getHijriPartsForDate(checkDate);if(hp.monthNum===9||hp.monthName.includes("رمضان")){daysLeft=i;break;}}beforeView.style.display="block";activeView.style.display="none";box.classList.remove("show");ramadanVisible=false;document.getElementById("ramadan-days-left").textContent=daysLeft;}else{beforeView.style.display="none";activeView.style.display="block";document.getElementById("ramadan-hijri-year-title").textContent=`${todayHijri.year} هـ`;document.getElementById("ramadan-area-title").textContent=area.short;document.getElementById("ramadan-footer-area-name").textContent=area.short;const firstRamadan=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(todayHijri.day-1));const tbody=document.getElementById("ramadan-table-body");tbody.innerHTML="";for(let i=0;i<30;i++){const rowDate=new Date(firstRamadan.getFullYear(),firstRamadan.getMonth(),firstRamadan.getDate()+i);const hp=getHijriPartsForDate(rowDate);if(i>=28&&hp.monthNum!==9&&!hp.monthName.includes("رمضان"))break;const gm=rowDate.getMonth()+1,gd=rowDate.getDate(),dayName=new Intl.DateTimeFormat("ar-YE",{weekday:"long"}).format(rowDate),rowTimes=shiftRow(ALL[gm][gd-1],area.diff),sunrise=getSunriseForArea(gm,gd);const isToday=(gm===now.getMonth()+1&&gd===now.getDate()&&rowDate.getFullYear()===now.getFullYear());const tr=document.createElement("tr");if(isToday)tr.className="today-row";tr.innerHTML=`<td class="r-day-col">${dayName}${isToday?" ⭐":""}</td><td>${hp.day} رمضان</td><td>${gd}/${gm}</td><td>${rowTimes[0]}</td><td class="r-sun-col">${sunrise}</td><td>${rowTimes[1]}</td><td>${rowTimes[2]}</td><td>${rowTimes[3]}</td><td>${rowTimes[4]}</td>`;tbody.appendChild(tr);}}}
+
+    function parsePrayerTime(str,idx){let[hh,mm]=str.split(":").map(Number);if(idx>=2&&hh<12)hh+=12;if(idx==1&&hh==12)hh=12;return{h:hh,m:mm,raw:str};}
+    function updateTodayPrayers(now){const m=now.getMonth()+1,d=now.getDate(),times=shiftRow(ALL[m][d-1],getArea().diff);if(!times)return;document.getElementById("today-prayers-date").textContent=`${d} ${MONTH_NAMES[m-1]} - ${getArea().short}`;document.getElementById("tp-5").textContent=getSunriseForArea(m,d);for(let i=0;i<5;i++)document.getElementById("tp-"+i).textContent=times[i];let nextIdx=-1;for(let i=0;i<5;i++){const p=parsePrayerTime(times[i],i),dt=new Date(now.getFullYear(),now.getMonth(),d,p.h,p.m,0);if(dt>now){nextIdx=i;break;}}if(nextIdx==-1)nextIdx=0;document.querySelectorAll(".today-prayer").forEach(el=>{const idx=Number(el.getAttribute("data-idx")),isNext=idx===nextIdx;el.classList.toggle("next",isNext);document.getElementById("tp-tag-"+idx).textContent=isNext?"⭐ القادمة":"";});}
+    function updateNextPrayer(now){const m=now.getMonth()+1,d=now.getDate(),todayTimes=shiftRow(ALL[m][d-1],getArea().diff);let nextIdx=-1,nextDate=null,nextStr="";for(let i=0;i<5;i++){const p=parsePrayerTime(todayTimes[i],i),dt=new Date(now.getFullYear(),now.getMonth(),d,p.h,p.m,0);if(dt>now){nextIdx=i;nextDate=dt;nextStr=todayTimes[i];break;}}if(nextIdx==-1){const tm=new Date(now.getFullYear(),now.getMonth(),d+1),nm=tm.getMonth()+1,nd=tm.getDate(),fajr=shiftRow(ALL[nm][nd-1],getArea().diff)[0],p=parsePrayerTime(fajr,0);nextDate=new Date(tm.getFullYear(),tm.getMonth(),nd,p.h,p.m,0);nextIdx=0;nextStr=fajr;}const diff=Math.max(0,Math.floor((nextDate-now)/1000)),hh=String(Math.floor(diff/3600)).padStart(2,"0"),mm=String(Math.floor((diff%3600)/60)).padStart(2,"0"),ss=String(diff%60).padStart(2,"0");document.getElementById("next-name-label").textContent=PRAYER_NAMES[nextIdx];document.getElementById("next-count").textContent=`${hh}:${mm}:${ss}`;document.getElementById("next-time").textContent=`الساعة ${nextStr}`;}
+    function updateClock(){const now=new Date();let h=now.getHours();const mi=String(now.getMinutes()).padStart(2,"0"),se=String(now.getSeconds()).padStart(2,"0"),ap=h>=12?"م":"ص";h=h%12||12;document.getElementById("live-clock").innerHTML=`<span dir="ltr">${String(h).padStart(2,"0")}:${mi}:${se}</span> <span>${ap}</span>`;document.getElementById("day-name").textContent=new Intl.DateTimeFormat("ar-YE",{weekday:"long"}).format(now);let hijriDate=new Date(now.getTime()+parseInt(localStorage.getItem('hijri_offset')||'0')*86400000);const hp=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).formatToParts(hijriDate);const hd=toEnglishDigits(hp.find(p=>p.type==="day")?.value||""),hm=hp.find(p=>p.type==="month")?.value||"",hy=toEnglishDigits(hp.find(p=>p.type==="year")?.value||"");document.getElementById("hijri-date").textContent=`${hd} / ${hm} ${hy} هـ`;document.getElementById("badge-hijri-num").textContent=hm;document.getElementById("badge-hijri-day").textContent=hd;document.getElementById("badge-hijri-year").textContent=hy;document.getElementById("badge-greg-day").textContent=now.getDate();document.getElementById("badge-greg-year").textContent=now.getFullYear();document.getElementById("gregorian-date").textContent=`${String(now.getDate()).padStart(2,"0")} / ${String(now.getMonth()+1).padStart(2,"0")} / ${now.getFullYear()} م`;updateNextPrayer(now);updateTodayPrayers(now);updateRamadanSection(now);const realMonth=now.getMonth()+1;if(realMonth!==currentMonth){currentMonth=realMonth;autoMode=true;showMonth(realMonth);}else{highlightToday();}}
+    document.getElementById("btn-next").onclick=()=>{autoMode=false;showMonth(displayedMonth==12?1:displayedMonth+1);showTableForMonth();};
+    document.getElementById("btn-prev").onclick=()=>{autoMode=false;showMonth(displayedMonth==1?12:displayedMonth-1);showTableForMonth();};
+    document.getElementById("btn-today").onclick=()=>{autoMode=true;currentMonth=new Date().getMonth()+1;showMonth(currentMonth);};
+    buildAreas();buildMonthsGrid();showMonth(currentMonth);updateClock();setInterval(updateClock,1000);checkFirstTime();
+</script>
+<script>
+    (function(){
+      const MONTHS=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+      let off=parseInt(localStorage.getItem('hijri_offset')||'0'),temp=off;
+      function parts(o){
+        let p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());
+        let g=t=>parseInt(p.find(y=>y.type===t).value,10);
+        let d=g('day')+o,m=g('month'),y=g('year');
+        while(d>30){d-=30;m++;if(m>12){m=1;y++;}}
+        while(d<1){d+=30;m--;if(m<1){m=12;y--;}}
+        return{day:d,month:MONTHS[m-1],year:y};
+      }
+      function hijri(o){let x=parts(o);return x.day+' / '+x.month+' '+x.year+' هـ';}
+      function apply(){
+        let x=parts(off),e=document.getElementById('hijri-date');
+        if(e)e.textContent=x.day+' / '+x.month+' '+x.year+' هـ';
+        let bd=document.getElementById('badge-hijri-day'),bm=document.getElementById('badge-hijri-num'),by=document.getElementById('badge-hijri-year');
+        if(bd)bd.textContent=x.day; if(bm)bm.textContent=x.month; if(by)by.textContent=x.year;
+      }
+      setInterval(apply,500);apply();
+      let card=document.getElementById('hijri-date').parentElement;card.style.position='relative';
+      let b=document.createElement('button');b.textContent='✎ تعديل';b.style.cssText='position:absolute;left:4px;top:4px;background:#f8dc81;border:1px solid #b8861b;border-radius:6px;padding:1px 5px;font-size:9.5px;line-height:1.2;font-weight:900;color:#074233;cursor:pointer';card.appendChild(b);
+      let m=document.createElement('div');m.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:16px';
+      m.innerHTML=`<div style="background:#f9f6ef;border:2.5px solid #d4af37;border-radius:18px;padding:18px;max-width:360px;width:100%;text-align:center;font-family:Tahoma"><div style="font-size:17px;font-weight:900;color:#074233">تصحيح التاريخ الهجري</div><div style="font-size:13px;font-weight:700;color:#555;margin:6px 0 12px">حسب رؤية الهلال</div><div style="display:flex;gap:6px"><button data-d="-1" style="flex:1;padding:10px 2px;border-radius:10px;border:1.5px solid #cfb05b;background:#fff;font-weight:900;cursor:pointer">تأخير يوم<br>-1</button><button id="hijri-zero" style="flex:1;padding:10px 2px;border-radius:10px;border:1.5px solid #cfb05b;background:#fff;font-weight:900;cursor:pointer">بدون تعديل<br>0</button><button data-d="1" style="flex:1;padding:10px 2px;border-radius:10px;border:1.5px solid #cfb05b;background:#fff;font-weight:900;cursor:pointer">تقديم يوم<br>+1</button></div><div id="hijri-offset-label" style="margin-top:12px;font-weight:900;color:#8a5a00"></div><div id="hijri-preview" style="margin:6px 0 14px;font-weight:900;color:#074233"></div><div style="display:flex;gap:8px"><button id="hijri-ok" style="flex:1;padding:12px;border-radius:11px;border:1.5px solid #9c6b0b;background:#ffe074;font-weight:900;cursor:pointer">موافق</button><button id="hijri-cancel" style="flex:1;padding:12px;border-radius:11px;border:1.5px solid #cfb05b;background:#fff;font-weight:900;cursor:pointer">إلغاء</button></div></div>`;
+      document.body.appendChild(m);
+      function preview(){document.getElementById('hijri-offset-label').textContent='التعديل: '+(temp>0?'+'+temp:temp)+' يوم';document.getElementById('hijri-preview').textContent='بيصير التاريخ: '+hijri(temp);}
+      b.onclick=()=>{temp=off;preview();m.style.display='flex';};
+      m.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{temp+=parseInt(x.dataset.d);preview();});
+      document.getElementById('hijri-zero').onclick=()=>{temp=0;preview();};
+      document.getElementById('hijri-ok').onclick=()=>{off=temp;localStorage.setItem('hijri_offset',off);apply();m.style.display='none';};
+      document.getElementById('hijri-cancel').onclick=()=>{m.style.display='none';};
+    })();
+</script>
+<script>
+    function scheduleAllPrayers(){
+      if(!window.Android) return;
+      var names=['الفجر','الظهر','العصر','المغرب','العشاء','الشروق'];
+      for(var i=0;i<6;i++){
+        var el=document.getElementById('tp-'+i);
+        if(!el) continue;
+        var t=el.textContent.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+        var m=t.match(/(\d{1,2}):(\d{2})/);
+        if(!m) continue;
+        var h=parseInt(m[1]), min=parseInt(m[2]);
+        if(i>=2 && i<=4 && h<12) h+=12;
+        var d=new Date(); d.setHours(h,min,0,0);
+        if(d.getTime()>Date.now()) Android.schedulePrayer(names[i], d.getTime(), i+1);
+      }
+    }
+     setTimeout(scheduleAllPrayers,3000);
+    setInterval(scheduleAllPrayers,60000);
 </script>
 </body>
 </html>
